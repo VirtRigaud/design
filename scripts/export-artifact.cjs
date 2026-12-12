@@ -319,6 +319,58 @@ The VirtRigaud mark is Mont Rigaud on a stack of slabs, inside a hexagon. Genera
 Clear space: a quarter of the mark's height on every side. Minimum: 120px wide for the horizontal logo.
 `);
 
+// The files these describe come from scripts/build-brand-kit.mjs and are uploaded to the artifact.
+write('assets/Logos PNG/README.md', `# Logos PNG
+
+Every logo as a transparent PNG, for tools that do not take SVG. Use the SVG when you can; the names match.
+
+Widths: \`horizontal\` and \`inline\` 2000px, \`stacked\` 1600px, \`icon\` 1024px, \`icon-small\` 256px.
+
+The background is transparent, so pick the colourway for the ground: \`light\` on light, \`dark\` on dark, \`reversed\` on the brand green. A white logo does not show on a white page.
+`);
+write('assets/Favicons/README.md', `# Favicons
+
+The mark on a tile of the brand green, so it shows on light and dark tabs alike.
+
+- \`favicon.svg\` first, with \`favicon-16.png\`, \`favicon-32.png\` and \`favicon-48.png\` for older browsers.
+- \`apple-touch-icon.png\`, 180px and square: iOS rounds the corners itself.
+- \`icon-192.png\` and \`icon-512.png\` for a web app manifest.
+
+\`\`\`html
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+\`\`\`
+`);
+write('assets/GitHub/README.md', `# GitHub
+
+Images for the VirtRigaud organisation and repositories.
+
+- \`virtrigaud-avatar.png\`, 1024 × 1024: the organisation picture. It is opaque, and the mark stays inside a circular crop.
+- \`virtrigaud-social-preview.png\`, 1280 × 640: upload it under a repository's Settings, Social preview.
+
+The \`.svg\` beside each PNG is its source.
+
+## README header
+
+Copy both horizontal SVGs from the Logos group into the repository and let GitHub's theme choose:
+
+\`\`\`html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/virtrigaud-horizontal-dark.svg">
+  <img alt="VirtRigaud" src="docs/images/virtrigaud-horizontal-light.svg" width="360">
+</picture>
+\`\`\`
+
+One file cannot serve both themes: the dark ink of the light logo is 1.14:1 on GitHub's dark ground, and the pale ink of the dark logo is 1.13:1 on white.
+`);
+write('assets/Patterns/README.md', `# Patterns
+
+The strata field, for the light and the dark ground, as SVG and as a 1920 × 960 PNG. The left side fades out and is transparent.
+
+Use it large, as a side or a band of a cover or a slide, with no text on top of it.
+`);
+
 // ---------------------------------------------------------------------------- README (brand book)
 write('README.md', fs.readFileSync(path.join(repo, 'docs/brand-book.md'), 'utf8'));
 

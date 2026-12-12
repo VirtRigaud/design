@@ -72,6 +72,8 @@ From the repository root, `npm ci && npm test` renders every page in five browse
 
 In `packages/design/src/assets/logos/`, named `virtrigaud-<lockup>-<colour>.svg`. The lockups are `horizontal`, `stacked`, `inline` (for headers), `icon` and `icon-small` (under 32px). The colours are `light` and `dark` for those grounds, `reversed` for the brand green, and `black` and `white` for one-colour print.
 
+`node scripts/build-brand-kit.mjs <folder>` writes the rest: every logo as a transparent PNG, the favicons, the GitHub avatar and social preview, and the pattern. It needs `npm ci` at the root, `npx playwright install chromium`, and `npm run build` in `packages/design`.
+
 The vectors were redrawn from a PNG of the chosen logo. The left and right slabs were made symmetrical and one faint sliver on the right slope was left out. The name is outlined from Inter Bold.
 
 ## The Claude artifact
