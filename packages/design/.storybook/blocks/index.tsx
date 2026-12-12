@@ -22,7 +22,7 @@ export function contrast(a: string, b: string): number {
   return (x + 0.05) / (y + 0.05);
 }
 
-const table = "sb-unstyled w-full border-collapse text-left text-label";
+const table = "sb-unstyled w-full border-collapse text-left text-label font-regular";
 const th = "border-b border-line py-2 pr-4 font-mono text-overline uppercase tracking-wider text-muted";
 const td = "border-b border-line py-2 pr-4 align-top";
 
@@ -69,7 +69,7 @@ function Swatch({ name, value, note, ink }: { name: string; value: string; note?
       </div>
       <div className="grid gap-1 p-3">
         <span className="font-mono text-mono text-muted">{value}</span>
-        {note ? <span className="text-label font-normal text-sub">{note}</span> : null}
+        {note ? <span className="text-label font-regular text-sub">{note}</span> : null}
       </div>
     </div>
   );
@@ -138,10 +138,10 @@ export function StatusPalette() {
                   {t}
                 </StatusBadge>
               </td>
-              <td className={`${td} font-mono text-mono text-sub`}>{toneTokens[t].fill}</td>
+              <td className={`${td} whitespace-nowrap font-mono text-mono text-sub`}>{toneTokens[t].fill}</td>
               <td className={td}>
                 <span
-                  className="inline-flex h-5 items-center rounded-sm px-2 font-mono text-overline"
+                  className="inline-flex h-5 items-center whitespace-nowrap rounded-sm px-2 font-mono text-overline"
                   style={{ background: `var(--${toneTokens[t].fill})`, color: `var(--${toneTokens[t].onFill})` }}
                 >
                   {toneTokens[t].onFill}

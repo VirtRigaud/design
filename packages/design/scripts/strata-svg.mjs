@@ -8,7 +8,10 @@ import { StrataField } from "../dist/index.js";
 const svg = renderToStaticMarkup(createElement(StrataField, JSON.parse(process.argv[2] ?? "{}")));
 console.log(
   svg
-    .replace(/<polygon points="([^"]+)" class="fill-([a-z-]+)"\s*(?:\/>|><\/polygon>)/g, (_, p, t) => `<path d="M${p.trim().replace(/\s+/g, "L")}z" fill="var(--${t})"/>`)
+    .replace(
+      /<polygon points="([^"]+)" class="fill-([a-z-]+)"\s*(?:\/>|><\/polygon>)/g,
+      (_, p, t) => `<path d="M${p.trim().replace(/\s+/g, "L")}z" fill="var(--${t})"/>`,
+    )
     .replace(/ data-[a-z]+="[^"]*"/g, "")
     .replace(/ class="[^"]*"/g, ""),
 );
