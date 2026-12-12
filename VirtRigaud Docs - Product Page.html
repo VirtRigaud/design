@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtRigaud Docs</title>
+<meta name="description" content="A docs landing page drawn with the VirtRigaud design system.">
+<link rel="icon" type="image/svg+xml" href="packages/design/src/assets/logos/virtrigaud-icon-small-light.svg">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  /* Docs landing: a sticky top bar, a section sidebar, one reading column. The sidebar folds into the top on phones. */
+  /* .vr-code is 0.92em; inside 13px text that is under the 12px floor. */
+  .vr-code { font-size: max(0.92em, var(--text-min)); }
+  /* components.css styles every .vr a as a link; navigation and cards are not prose links. */
+  .vr a.brand:not(.vr-btn), .vr a.crd:not(.vr-btn), .vr .next a:not(.vr-btn) { text-decoration: none; color: var(--ink); }
+  .vr .side a:not(.vr-btn) { text-decoration: none; color: var(--sub); }
+  .vr .brand span { color: var(--muted); }
+  .top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: var(--page-max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); height: 60px; padding: 0 max(16px, var(--space-32)); }
+  .brand { display: flex; align-items: center; gap: var(--space-12); }
+  .brand img { height: 28px; width: auto; display: block; }
+  .brand span { font-family: var(--font-mono); font-size: var(--text-min); padding-left: var(--space-12); border-left: 1px solid var(--line); white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; gap: var(--space-12); }
+  .search { width: 220px; height: 32px; font-size: var(--text-label); }
+
+  .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); max-width: var(--page-max); margin: 0 auto; }
+  .side { position: sticky; top: 60px; align-self: start; max-height: calc(100vh - 60px); overflow-y: auto; padding: var(--space-32) var(--space-24) var(--space-32) var(--space-32); border-right: 1px solid var(--line); display: grid; gap: var(--space-24); }
+  .side h2 { margin: 0 0 var(--space-8); padding: 0 var(--space-8); }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .side a { display: block; padding: 5px var(--space-8); border-radius: var(--radius-base); font-size: var(--text-label); line-height: 1.45; }
+  .vr .side a:not(.vr-btn):hover { background: var(--hover); color: var(--ink); }
+  .vr .side a[aria-current="page"]:not(.vr-btn) { background: var(--accent-soft); color: var(--ink); font-weight: var(--font-weight-semibold); }
+
+  main { padding: var(--space-48) max(16px, var(--space-48)) var(--space-96); display: grid; gap: var(--space-64); min-width: 0; }
+  .crumbs { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .intro { display: grid; gap: var(--space-16); max-width: 46rem; }
+  .intro p { margin: 0; }
+  section { display: grid; gap: var(--space-24); min-width: 0; scroll-margin-top: 84px; }
+  section > .vr-overline { margin-bottom: calc(var(--space-16) * -1); }
+  .prose { margin: 0; color: var(--sub); max-width: 44rem; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-32); counter-reset: vr-step; }
+  .steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-16); counter-increment: vr-step; }
+  .steps > li::before { content: counter(vr-step); width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--radius-base); background: var(--raised); font-family: var(--font-mono); font-size: var(--text-label); color: var(--ink); }
+  .steps .body { display: grid; gap: var(--space-12); min-width: 0; }
+  .steps h3 { margin: 0; }
+  .c { color: var(--code-muted); }
+  .grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .crd { display: grid; gap: var(--space-12); align-content: start; transition: border-color var(--duration-fast) var(--ease-out); }
+  .crd:hover { border-color: var(--line-strong); }
+  .crd h3 { margin: 0; font-family: var(--font-mono); font-size: var(--text-body-lg); font-weight: var(--font-weight-medium); }
+  .crd p { margin: 0; color: var(--sub); font-size: var(--text-label); line-height: 1.5; }
+  .crd .vr-kv { font-size: var(--text-min); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); }
+  .tags .vr-status { font-size: var(--text-min); }
+  .next { display: grid; gap: var(--space-12); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .next a { display: grid; gap: var(--space-4); padding: var(--space-16); border: 1px solid var(--line); border-radius: var(--radius-base); background: var(--surface); transition: border-color var(--duration-fast) var(--ease-out); }
+  .next a:hover { border-color: var(--accent-line); }
+  .next span { color: var(--sub); font-size: var(--text-label); line-height: 1.5; }
+  .meta { margin: 0; color: var(--muted); font-size: var(--text-min); font-family: var(--font-mono); border-top: 1px solid var(--line); padding-top: var(--space-16); }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+    .search { display: none; }
+    main { padding: var(--space-32) 16px var(--space-64); }
+  }
+  @media (max-width: 480px) {
+    .brand span { display: none; }
+    .vr-h1 { font-size: var(--text-h2); }
+    .steps > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  }
+</style>
+</head>
+<body class="vr">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="VirtRigaud%20-%20Homepage.html"><img data-vr-logo="inline" src="packages/design/src/assets/logos/virtrigaud-inline-light.svg" alt="VirtRigaud"><span>docs · v0.4.3</span></a>
+    <div class="top-actions">
+      <input class="vr-input search" type="search" placeholder="Search the docs" aria-label="Search the docs">
+      <button class="vr-btn vr-btn--secondary vr-btn--sm" type="button" data-vr-theme-toggle>Dark theme</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="Documentation">
+    <div><h2 class="vr-overline">Start</h2><ul>
+      <li><a href="#" aria-current="page">Overview</a></li>
+      <li><a href="#quickstart">Quickstart</a></li>
+      <li><a href="#">Install</a></li>
+      <li><a href="#migrate">Migrate a VM</a></li>
+    </ul></div>
+    <div><h2 class="vr-overline">Providers</h2><ul>
+      <li><a href="#">vSphere</a></li>
+      <li><a href="#">libvirt / KVM</a></li>
+      <li><a href="#">Proxmox VE</a></li>
+      <li><a href="#">Capabilities matrix</a></li>
+    </ul></div>
+    <div><h2 class="vr-overline">Reference</h2><ul>
+      <li><a href="#resources">Custom resources</a></li>
+      <li><a href="#">Phases and conditions</a></li>
+      <li><a href="#">CLI tools</a></li>
+      <li><a href="#">Metrics</a></li>
+    </ul></div>
+    <div><h2 class="vr-overline">Operate</h2><ul>
+      <li><a href="#">Security model</a></li>
+      <li><a href="#">Observability</a></li>
+      <li><a href="#">Upgrading</a></li>
+    </ul></div>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <span class="crumbs">Docs / Overview</span>
+      <h1 class="vr-h1">VirtRigaud documentation</h1>
+      <p class="vr-lead">VirtRigaud is a Kubernetes operator for virtual machines. You describe a VM once, and a provider creates it on vSphere, libvirt/KVM or Proxmox VE. The same API takes snapshots, makes clones and moves a VM to another hypervisor.</p>
+    </header>
+
+    <div class="vr-alert vr-tone-warning">
+      <span class="vr-alert__title">Capabilities differ by provider</span>
+      <span class="vr-alert__body">Each provider declares what it can do, and VirtRigaud does not hide the gaps: linked clones, for example, are vSphere only. Read the capabilities matrix before you depend on a feature.</span>
+    </div>
+
+    <section id="quickstart">
+      <span class="vr-overline">Quickstart</span>
+      <h2 class="vr-h2">Create your first VM</h2>
+      <p class="prose">You need a Kubernetes cluster, Helm 3, and a libvirt host you can reach over SSH. The steps are the same for vSphere and Proxmox VE; only the Provider and the image source change.</p>
+      <ol class="steps">
+        <li><div class="body">
+          <h3 class="vr-h3">Install the manager</h3>
+          <p class="prose">The chart installs the custom resources and the manager. Providers come next, one at a time.</p>
+          <div class="vr-terminal"><div class="vr-terminal__bar">install</div>
+<pre tabindex="0"><span class="vr-prompt">$ </span>helm repo add virtrigaud https://virtrigaud.github.io/virtrigaud
+<span class="vr-prompt">$ </span>helm install virtrigaud virtrigaud/virtrigaud --version 0.4.3 \
+    --namespace virtrigaud-system --create-namespace</pre></div>
+        </div></li>
+        <li><div class="body">
+          <h3 class="vr-h3">Connect a provider</h3>
+          <p class="prose">A Provider names the endpoint and the Secret that holds its credentials. VirtRigaud starts a pod for it, and only that pod receives the credentials.</p>
+          <div class="vr-terminal"><div class="vr-terminal__bar">provider.yaml</div>
+<pre tabindex="0">apiVersion: infra.virtrigaud.io/v1beta1
+kind: Provider
+metadata:
+  name: libvirt-lab
+  namespace: default
+spec:
+  type: libvirt
+  endpoint: qemu+ssh://virtrigaud@kvm-01.example.com/system
+  credentialSecretRef:
+    name: libvirt-creds          <span class="c"># username, ssh-privatekey, known_hosts</span>
+  runtime:
+    image: ghcr.io/virtrigaud/virtrigaud/provider-libvirt:v0.4.3
+    service:
+      tls:
+        enabled: true
+        secretRef:
+          name: libvirt-lab-tls  <span class="c"># tls.crt, tls.key, ca.crt</span></pre></div>
+        </div></li>
+        <li><div class="body">
+          <h3 class="vr-h3">Describe a size and an image</h3>
+          <p class="prose">A VMClass is a size you can reuse. A VMImage says where each kind of provider finds the same operating system.</p>
+          <div class="vr-terminal"><div class="vr-terminal__bar">class-and-image.yaml</div>
+<pre tabindex="0">apiVersion: infra.virtrigaud.io/v1beta1
+kind: VMClass
+metadata:
+  name: web-tier
+  namespace: default
+spec:
+  cpu: 2
+  memory: 4Gi
+  firmware: UEFI
+---
+apiVersion: infra.virtrigaud.io/v1beta1
+kind: VMImage
+metadata:
+  name: ubuntu-24
+  namespace: default
+spec:
+  source:
+    libvirt:
+      path: /var/lib/libvirt/images/ubuntu-24.04.qcow2
+      format: qcow2</pre></div>
+        </div></li>
+        <li><div class="body">
+          <h3 class="vr-h3">Create the VM</h3>
+          <p class="prose">The VirtualMachine points at all three. Without <span class="vr-code">userData</span> a cloud image has no user you can log in as, so add your SSH key.</p>
+          <div class="vr-terminal"><div class="vr-terminal__bar">web-01.yaml</div>
+<pre tabindex="0">apiVersion: infra.virtrigaud.io/v1beta1
+kind: VirtualMachine
+metadata:
+  name: web-01
+  namespace: default
+spec:
+  providerRef:
+    name: libvirt-lab
+  classRef:
+    name: web-tier
+  imageRef:
+    name: ubuntu-24
+  networks:
+    - name: default
+  powerState: "On"
+  userData:
+    cloudInit:
+      inline: |
+        #cloud-config
+        users:
+          - name: ops
+            ssh_authorized_keys:
+              - ssh-ed25519 AAAA... ops@example.com</pre></div>
+        </div></li>
+        <li><div class="body">
+          <h3 class="vr-h3">Watch it start</h3>
+          <p class="prose">The phase moves to Running, and the addresses appear once the guest has them.</p>
+          <div class="vr-terminal"><div class="vr-terminal__bar">kubectl</div>
+<pre tabindex="0"><span class="vr-prompt">$ </span>kubectl get virtualmachine web-01 -w
+NAME     PHASE          PROVIDER      CLASS      IMAGE       IPS          AGE
+web-01   Provisioning   libvirt-lab   web-tier   ubuntu-24                12s
+web-01   Running        libvirt-lab   web-tier   ubuntu-24   192.0.2.21   74s</pre></div>
+        </div></li>
+      </ol>
+      <div class="vr-alert vr-tone-progress">
+        <span class="vr-alert__title">TLS is a choice you make, never a default you miss</span>
+        <span class="vr-alert__body">A Provider with no <span class="vr-code">tls</span> block is not deployed, and says so in its <span class="vr-code">TLSConfigured</span> condition. In a lab you can set <span class="vr-code">tls.enabled: false</span> and drop the Secret.</span>
+      </div>
+    </section>
+
+    <section id="migrate">
+      <span class="vr-overline">Guide</span>
+      <h2 class="vr-h2">Move a VM to another provider</h2>
+      <p class="prose">A VMMigration exports the disk, stages it on S3 or NFS, imports it on the target and creates the new VM there. The source VM is kept unless you ask for it to be deleted.</p>
+      <ol class="vr-phases" aria-label="Migration phases">
+        <li class="vr-phase" data-state="done">Validating</li>
+        <li class="vr-phase" data-state="done">Snapshotting</li>
+        <li class="vr-phase" data-state="done">Exporting</li>
+        <li class="vr-phase" data-state="current" aria-current="step">Importing</li>
+        <li class="vr-phase">Creating</li>
+        <li class="vr-phase">Validating-Target</li>
+        <li class="vr-phase">Ready</li>
+      </ol>
+      <div class="vr-terminal"><div class="vr-terminal__bar">web-01-to-vsphere.yaml</div>
+<pre tabindex="0">apiVersion: infra.virtrigaud.io/v1beta1
+kind: VMMigration
+metadata:
+  name: web-01-to-vsphere
+  namespace: default
+spec:
+  source:
+    vmRef:
+      name: web-01
+    powerOffBeforeMigration: true
+  target:
+    name: web-01-vsphere
+    providerRef:
+      name: vsphere-prod
+    classRef:
+      name: web-tier
+    networks:
+      - name: app-net
+  storage:
+    type: s3
+    s3:
+      bucket: vm-migrations
+      endpoint: https://s3.example.com
+      usePathStyle: true
+      credentialsSecretRef:
+        name: s3-migration-credentials
+  options:
+    verifyChecksums: true</pre></div>
+    </section>
+
+    <section id="resources">
+      <span class="vr-overline">Reference</span>
+      <h2 class="vr-h2">The custom resources</h2>
+      <p class="prose">All of them are in <span class="vr-code">infra.virtrigaud.io/v1beta1</span>. These are the ones you meet first.</p>
+      <div class="grid">
+        <a class="vr-card crd" href="#">
+          <h3>VirtualMachine</h3>
+          <p>One VM. It names a provider, a class and an image, and reports where it runs and how to reach it.</p>
+          <dl class="vr-kv"><dt>Spec</dt><dd>providerRef, classRef, imageRef, networks, disks, powerState</dd><dt>Status</dt><dd>phase, powerState, ips, conditions</dd></dl>
+          <div class="tags"><span class="vr-status vr-tone-progress">Provisioning</span><span class="vr-status vr-tone-ready">Running</span><span class="vr-status vr-tone-idle">Stopped</span></div>
+        </a>
+        <a class="vr-card crd" href="#">
+          <h3>Provider</h3>
+          <p>One connection to a hypervisor. It runs as its own pod, with its own credentials, and declares its capabilities.</p>
+          <dl class="vr-kv"><dt>Spec</dt><dd>type, endpoint, credentialSecretRef, runtime</dd><dt>Status</dt><dd>healthy, capabilities, version</dd></dl>
+          <div class="tags"><span class="vr-status vr-tone-ready">Healthy</span><span class="vr-status vr-tone-warning">Not healthy</span></div>
+        </a>
+        <a class="vr-card crd" href="#">
+          <h3>VMClass</h3>
+          <p>A size to reuse: CPU, memory, firmware and disk defaults.</p>
+          <dl class="vr-kv"><dt>Spec</dt><dd>cpu, memory, firmware, diskDefaults</dd><dt>Status</dt><dd>usedByVMs</dd></dl>
+        </a>
+        <a class="vr-card crd" href="#">
+          <h3>VMImage</h3>
+          <p>An operating system, with a source for each kind of provider that should offer it.</p>
+          <dl class="vr-kv"><dt>Spec</dt><dd>source.vsphere, source.libvirt, source.proxmox</dd><dt>Status</dt><dd>phase, ready</dd></dl>
+        </a>
+        <a class="vr-card crd" href="#">
+          <h3>VMMigration</h3>
+          <p>Moves a VM between providers through staged storage, and checks the result.</p>
+          <dl class="vr-kv"><dt>Spec</dt><dd>source, target, storage, options</dd><dt>Status</dt><dd>phase, targetVMRef, conditions</dd></dl>
+          <div class="tags"><span class="vr-status vr-tone-progress">Exporting</span><span class="vr-status vr-tone-ready">Ready</span><span class="vr-status vr-tone-error">Failed</span></div>
+        </a>
+        <a class="vr-card crd" href="#">
+          <h3>VMSnapshot</h3>
+          <p>A point in time of one VM. Revert by naming it in the VM&#39;s spec.snapshot.</p>
+          <dl class="vr-kv"><dt>Spec</dt><dd>vmRef, snapshotConfig, retentionPolicy</dd><dt>Status</dt><dd>phase, snapshotID, creationTime</dd></dl>
+          <div class="tags"><span class="vr-status vr-tone-progress">Creating</span><span class="vr-status vr-tone-ready">Ready</span><span class="vr-status vr-tone-error">Failed</span></div>
+        </a>
+        <a class="vr-card crd" href="#">
+          <h3>VMClone</h3>
+          <p>A new VM made from an existing one.</p>
+          <dl class="vr-kv"><dt>Spec</dt><dd>source, target, options</dd><dt>Status</dt><dd>phase, actualCloneType</dd></dl>
+        </a>
+        <a class="vr-card crd" href="#">
+          <h3>VMNetworkAttachment</h3>
+          <p>A network a VM can join, by the name each provider gives it.</p>
+          <dl class="vr-kv"><dt>Spec</dt><dd>network, ipAllocation</dd></dl>
+        </a>
+      </div>
+      <div class="vr-alert vr-tone-error">
+        <span class="vr-alert__title">Deleting a VirtualMachine deletes the VM</span>
+        <span class="vr-alert__body">To stop managing a VM and leave it running, set the <span class="vr-code">virtrigaud.io/orphan-on-delete</span> annotation to true before you delete the resource.</span>
+      </div>
+    </section>
+
+    <section>
+      <span class="vr-overline">Next</span>
+      <div class="next">
+        <a href="#"><strong>Capabilities matrix</strong><span>What each provider can do, feature by feature.</span></a>
+        <a href="#"><strong>Migrate a VM</strong><span>Storage, checksums, cleanup and timeouts.</span></a>
+        <a href="#"><strong>Security model</strong><span>Credentials, mutual TLS and who may use a Provider.</span></a>
+      </div>
+    </section>
+
+    <p class="meta">Edit this page on GitHub · Applies to v0.4.3</p>
+  </main>
+</div>
+
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-vr-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-vr-logo]')) img.src = `packages/design/src/assets/logos/virtrigaud-${img.dataset.vrLogo}-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-vr-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

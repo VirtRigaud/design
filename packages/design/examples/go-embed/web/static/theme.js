@@ -3,7 +3,7 @@
 // uses too. A file rather than an inline script, so the page keeps a strict CSP.
 (function () {
   var root = document.documentElement;
-  var key = "beskar7-theme";
+  var key = "virtrigaud-theme";
   try {
     var stored = localStorage.getItem(key);
     if (stored === "light" || stored === "dark") root.dataset.theme = stored;
@@ -16,7 +16,7 @@
   }
   function sync() {
     btn.textContent = dark() ? "Light theme" : "Dark theme";
-    logo.src = "/static/b7/logos/beskar7-horizontal-color-" + (dark() ? "dark" : "light") + ".svg";
+    logo.src = "/static/vendor/logos/virtrigaud-inline-" + (dark() ? "dark" : "light") + ".svg";
   }
   btn.addEventListener("click", function () {
     root.dataset.theme = dark() ? "light" : "dark";

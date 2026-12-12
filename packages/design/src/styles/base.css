@@ -11,6 +11,8 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    /* JetBrains Mono joins :// and -- into one glyph, which is wrong for something you copy. */
+    font-variant-ligatures: no-contextual;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

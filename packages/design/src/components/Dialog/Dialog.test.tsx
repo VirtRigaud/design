@@ -14,14 +14,14 @@ describe("Dialog", () => {
         </DialogTrigger>
         <DialogContent>
           <DialogTitle>Enroll app-01</DialogTitle>
-          <DialogDescription>Reads the power state over Redfish.</DialogDescription>
+          <DialogDescription>Its disks are deleted with it.</DialogDescription>
         </DialogContent>
       </Dialog>,
     );
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Create VM" }));
     const dialog = screen.getByRole("dialog", { name: "Enroll app-01" });
-    expect(dialog).toHaveAccessibleDescription("Reads the power state over Redfish.");
+    expect(dialog).toHaveAccessibleDescription("Its disks are deleted with it.");
     expect(dialog).toHaveClass("rounded-lg", "bg-surface");
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -32,7 +32,7 @@ describe("Dialog", () => {
       <Dialog defaultOpen>
         <DialogContent>
           <DialogTitle>Create VM</DialogTitle>
-          <DialogDescription>Reads the power state over Redfish.</DialogDescription>
+          <DialogDescription>Its disks are deleted with it.</DialogDescription>
         </DialogContent>
       </Dialog>,
     );

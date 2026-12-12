@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtRigaud: Naming</title>
+<meta name="description" content="How to write VirtRigaud, its resource kinds and its phases.">
+<link rel="icon" type="image/svg+xml" href="packages/design/src/assets/logos/virtrigaud-icon-small-light.svg">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-32) max(16px, var(--space-32)) var(--space-96); }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); margin-bottom: var(--space-96); }
+  .head img { height: 32px; width: auto; display: block; }
+  .intro { display: grid; gap: var(--space-16); max-width: 44rem; margin-bottom: var(--space-64); }
+  .intro > * { margin: 0; }
+  section { display: grid; gap: var(--space-24); padding: var(--space-48) 0; border-top: 1px solid var(--line); min-width: 0; }
+  section > * { margin: 0; }
+  .prose { color: var(--sub); max-width: 44rem; }
+  .c { color: var(--code-muted); }
+  .vr-table td { vertical-align: top; }
+  .vr-code { font-size: max(0.92em, var(--text-min)); }
+  @media (max-width: 640px) { .head { margin-bottom: var(--space-48); } .vr-display { font-size: 42px; } .vr-h1 { font-size: var(--text-h2); } }
+
+  .big { font-size: clamp(44px, 9vw, 104px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-16); }
+  .pair > div { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); padding: var(--space-24); display: grid; gap: var(--space-12); align-content: start; }
+  .pair p { margin: 0; color: var(--sub); }
+  .wrong { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-12) var(--space-32); color: var(--muted); font-size: var(--text-h3); font-weight: 600; }
+</style>
+</head>
+<body class="vr"><main class="wrap"><div class="head"><a href="index.html" aria-label="VirtRigaud design system"><img data-vr-logo="inline" src="packages/design/src/assets/logos/virtrigaud-inline-light.svg" alt="VirtRigaud"></a><button class="vr-btn vr-btn--secondary vr-btn--sm" type="button" data-vr-theme-toggle>Dark theme</button></div>
+<div class="intro"><span class="vr-overline">Naming</span><h1 class="big">VirtRigaud</h1><p class="vr-lead">One word, capital V, capital R. It joins virtualisation with Mont Rigaud, the hill west of Montréal that sits on top of the logo.</p></div>
+<section><h2 class="vr-h2">Two spellings, and only two</h2>
+<div class="pair"><div><span class="vr-overline">In prose</span><strong class="vr-h2">VirtRigaud</strong><p>Headings, sentences, slides, the logo. The same at the start of a sentence and in the middle of one.</p></div><div><span class="vr-overline">In code</span><strong class="vr-h2" style="font-family:var(--font-mono);font-weight:500">virtrigaud</strong><p>URLs, image names, namespaces, package names and commands.</p></div></div>
+<ul class="wrong" aria-label="Not these"><li><s>Virtrigaud</s></li><li><s>Virt Rigaud</s></li><li><s>virtRigaud</s></li><li><s>VIRTRIGAUD</s></li><li><s>VR</s></li></ul></section>
+<section><h2 class="vr-h2">Kinds and phases</h2><p class="prose">A resource kind is a proper noun, written as the API writes it, with no space and no code styling in running text. The machine it describes is a VM.</p>
+<div class="vr-table-wrap"><table class="vr-table" aria-label="Kinds and phases"><thead><tr><th scope="col">Write</th><th scope="col">For</th><th scope="col">Not</th></tr></thead><tbody><tr><td class="vr-mono">VirtualMachine</td><td>the resource</td><td>Virtual Machine object, VM CR</td></tr><tr><td class="vr-mono">VM</td><td>the machine itself</td><td>instance, box</td></tr><tr><td class="vr-mono">guest</td><td>the operating system inside a VM</td><td>VM, when you mean the OS</td></tr><tr><td class="vr-mono">Provider</td><td>the resource that connects one hypervisor</td><td>driver, plugin, backend</td></tr><tr><td class="vr-mono">VMMigration</td><td>the resource that moves a VM</td><td>migration job</td></tr><tr><td class="vr-mono">Reconfiguring, Validating-Target</td><td>a phase, exactly as the API writes it</td><td>reconfiguring…, Validating target</td></tr></tbody></table></div></section>
+<section><h2 class="vr-h2">Other people's names</h2><p class="prose">Write them the way their owners do.</p>
+<div class="vr-table-wrap"><table class="vr-table" aria-label="Other names"><thead><tr><th scope="col">Write</th><th scope="col">Not</th></tr></thead><tbody><tr><td>vSphere, vCenter</td><td>VSphere, VCenter</td></tr><tr><td>libvirt/KVM; libvirt at the start of a sentence too</td><td>Libvirt, LibVirt</td></tr><tr><td>Proxmox VE</td><td>ProxMox, Proxmox alone on first use</td></tr><tr><td>Kubernetes</td><td>K8s in prose</td></tr><tr><td>kubectl, Helm</td><td>Kubectl, helm in prose</td></tr></tbody></table></div></section>
+<section><h2 class="vr-h2">Before and after</h2>
+<div class="vr-table-wrap"><table class="vr-table" aria-label="Before and after"><thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Oops! Something went wrong with the provider.</td><td>Provider libvirt-lab is not healthy. Check the host key in known_hosts.</td></tr><tr><td>Effortlessly migrate workloads between any hypervisors!</td><td>A VMMigration moves a VM between vSphere, libvirt/KVM and Proxmox VE.</td></tr><tr><td>Are you sure?</td><td>Delete VM web-01? Its disks are deleted with it.</td></tr><tr><td>The virtrigaud operator</td><td>VirtRigaud</td></tr><tr><td>Successfully created!</td><td>web-01 is running.</td></tr></tbody></table></div></section>
+<section><h2 class="vr-h2">Saying it</h2><p class="prose">Say “virt”, then “Rigaud” as in French: ree-GO.</p></section>
+</main>
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-vr-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-vr-logo]')) img.src = `packages/design/src/assets/logos/virtrigaud-${img.dataset.vrLogo}-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-vr-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

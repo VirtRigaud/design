@@ -9,7 +9,6 @@ import {
   CardHeader,
   CardTitle,
   DescriptionList,
-  Gauge,
   Logo,
   MIGRATION_PHASES,
   PageHeader,
@@ -71,7 +70,7 @@ function Shell({ active, children }: { active: string; children: React.ReactNode
       <Sidebar
         className="hidden h-auto md:flex"
         header={<Logo lockup="inline" className="h-7" />}
-        footer={<span className="font-mono">namespace default · v0.4.2</span>}
+        footer={<span className="font-mono">namespace default · v0.4.3</span>}
       >
         <SidebarSection title="Workloads">
           <SidebarItem href="#" icon={<Server aria-hidden />} active={active === "vms"}>
@@ -170,10 +169,9 @@ export const Migration: Story = {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Transfer</CardTitle>
+            <CardTitle>Storage</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-4">
-            <Gauge label="Disk" value={18} max={40} tone="progress" valueText="18 of 40 GiB" />
+          <CardContent>
             <DescriptionList
               items={[
                 { term: "Storage", value: "s3" },

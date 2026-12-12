@@ -16,48 +16,44 @@ func init() {
 	_ = mime.AddExtensionType(".woff2", "font/woff2")
 }
 
-// host is one row of the page: the PhysicalHost fields an operator scans.
-// Credentials never reach the page; only the Secret's name does.
-type host struct {
-	Name        string
-	State       string
-	Zone        string
-	Consumer    string
-	BMC         string
-	Credentials string
+// vm is one row of the page: the VirtualMachine fields an operator scans.
+type vm struct {
+	Name     string
+	Phase    string
+	Provider string
+	Class    string
+	IP       string
 }
 
-// Tone maps a PhysicalHost state, as the API writes it, to the vr-tone-*
-// class that colours its status plate.
-func (h host) Tone() string {
-	switch h.State {
-	case "Ready":
+// Tone maps a VirtualMachine phase, as the API writes it, to the vr-tone-*
+// class that draws its status shape.
+func (v vm) Tone() string {
+	switch v.Phase {
+	case "Running":
 		return "ready"
-	case "Inspecting", "Deploying":
+	case "Pending", "Provisioning", "Reconfiguring", "Deleting":
 		return "progress"
-	case "InUse":
-		return "claimed"
-	case "Available":
+	case "Stopped":
 		return "idle"
-	case "Error":
+	case "Failed":
 		return "error"
 	default:
 		return "unknown"
 	}
 }
 
-// Busy reports whether the plate should pulse: work is under way on the host.
-func (h host) Busy() bool { return h.Tone() == "progress" }
+// Busy reports whether the shape should pulse: work is under way on the VM.
+func (v vm) Busy() bool { return v.Tone() == "progress" }
 
 type page struct {
 	Namespace string
-	Hosts     []host
+	VMs       []vm
 }
 
-// newHandler serves the hosts page at / and the embedded assets under
-// /static/. web must hold templates/hosts.html.tmpl and static/.
+// newHandler serves the VMs page at / and the embedded assets under
+// /static/. web must hold templates/vms.html.tmpl and static/.
 func newHandler(web fs.FS, data page, log *slog.Logger) (http.Handler, error) {
-	tmpl, err := template.ParseFS(web, "templates/hosts.html.tmpl")
+	tmpl, err := template.ParseFS(web, "templates/vms.html.tmpl")
 	if err != nil {
 		return nil, fmt.Errorf("parse template: %w", err)
 	}
@@ -72,7 +68,7 @@ func newHandler(web fs.FS, data page, log *slog.Logger) (http.Handler, error) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
 		if err := tmpl.Execute(w, data); err != nil {
-			log.ErrorContext(r.Context(), "render hosts page", "err", err)
+			log.ErrorContext(r.Context(), "render VMs page", "err", err)
 		}
 	})
 	mux.HandleFunc("GET /static/", func(w http.ResponseWriter, r *http.Request) {

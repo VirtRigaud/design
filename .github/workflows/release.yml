@@ -4,9 +4,9 @@ name: Release
 # the packed tarball to a GitHub release of that tag.
 #
 # npm uses trusted publishing (OIDC): no token, no stored secret. It works
-# after a maintainer has created the @beskar7 scope on npm, published the first
+# after a maintainer has created the @virtrigaud scope on npm, published the first
 # version by hand and added a trusted publisher on the package's settings page
-# (organisation beskar7, repository design, workflow release.yml).
+# (organisation VirtRigaud, repository design, workflow release.yml).
 #
 # A run started by hand is a dry run: it builds, checks and packs, and never publishes.
 on:

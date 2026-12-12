@@ -1,7 +1,7 @@
 // Command vendorcss copies the files a Go server needs from a built
 // @virtrigaud/design package (its dist/ folder, or node_modules/@virtrigaud/design/dist)
 // into a folder the server embeds: the token and component stylesheets, the
-// self-hosted fonts with their licences, and the horizontal logo.
+// self-hosted fonts with their licences, and the inline logo.
 package main
 
 import (
@@ -15,24 +15,22 @@ import (
 // files maps each source path under -from to its path under -to. fonts.css
 // keeps its place beside the woff2 files because its url()s are relative.
 var files = map[string]string{
-	"tokens.css":                                      "tokens.css",
-	"components.css":                                  "components.css",
-	"assets/fonts/fonts.css":                          "fonts/fonts.css",
-	"assets/fonts/Archivo-latin.woff2":                "fonts/Archivo-latin.woff2",
-	"assets/fonts/Archivo-latin-ext.woff2":            "fonts/Archivo-latin-ext.woff2",
-	"assets/fonts/DMMono-400-latin.woff2":             "fonts/DMMono-400-latin.woff2",
-	"assets/fonts/DMMono-400-latin-ext.woff2":         "fonts/DMMono-400-latin-ext.woff2",
-	"assets/fonts/DMMono-500-latin.woff2":             "fonts/DMMono-500-latin.woff2",
-	"assets/fonts/DMMono-500-latin-ext.woff2":         "fonts/DMMono-500-latin-ext.woff2",
-	"assets/fonts/OFL-Archivo.txt":                    "fonts/OFL-Archivo.txt",
-	"assets/fonts/OFL-DMMono.txt":                     "fonts/OFL-DMMono.txt",
-	"assets/logos/beskar7-horizontal-color-light.svg": "logos/beskar7-horizontal-color-light.svg",
-	"assets/logos/beskar7-horizontal-color-dark.svg":  "logos/beskar7-horizontal-color-dark.svg",
+	"tokens.css":                                 "tokens.css",
+	"components.css":                             "components.css",
+	"assets/fonts/fonts.css":                     "fonts/fonts.css",
+	"assets/fonts/Inter-latin.woff2":             "fonts/Inter-latin.woff2",
+	"assets/fonts/Inter-latin-ext.woff2":         "fonts/Inter-latin-ext.woff2",
+	"assets/fonts/JetBrainsMono-latin.woff2":     "fonts/JetBrainsMono-latin.woff2",
+	"assets/fonts/JetBrainsMono-latin-ext.woff2": "fonts/JetBrainsMono-latin-ext.woff2",
+	"assets/fonts/OFL-Inter.txt":                 "fonts/OFL-Inter.txt",
+	"assets/fonts/OFL-JetBrainsMono.txt":         "fonts/OFL-JetBrainsMono.txt",
+	"assets/logos/virtrigaud-inline-light.svg":   "logos/virtrigaud-inline-light.svg",
+	"assets/logos/virtrigaud-inline-dark.svg":    "logos/virtrigaud-inline-dark.svg",
 }
 
 func main() {
 	from := flag.String("from", "../../dist", "the package's dist folder")
-	to := flag.String("to", "web/static/b7", "the folder to copy into")
+	to := flag.String("to", "web/static/vendor", "the folder to copy into")
 	flag.Parse()
 
 	if _, err := os.Stat(filepath.Join(*from, "tokens.css")); err != nil {

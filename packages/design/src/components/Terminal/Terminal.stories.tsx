@@ -38,7 +38,7 @@ export const Install: Story = {
     lines: [
       "# Add the chart repository, then install the manager",
       "$ helm repo add virtrigaud https://virtrigaud.github.io/virtrigaud",
-      "$ helm install virtrigaud virtrigaud/virtrigaud --version 0.4.2 -n virtrigaud-system --create-namespace",
+      "$ helm install virtrigaud virtrigaud/virtrigaud --version 0.4.3 -n virtrigaud-system --create-namespace",
       "$ kubectl get pods -n virtrigaud-system",
     ],
   },

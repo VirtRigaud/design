@@ -21,7 +21,7 @@ import "@virtrigaud/design/fonts.css";
 import "@virtrigaud/design/styles.css";
 import { Button, StatusBadge } from "@virtrigaud/design";
 
-<StatusBadge state="Ready" />;
+<StatusBadge state="Running" />;
 <Button>Create VM</Button>;
 ```
 
@@ -57,4 +57,4 @@ npm run lint && npm run typecheck && npm test
 2. After it merges, a maintainer pushes an annotated tag: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin refs/tags/vX.Y.Z`.
 3. `.github/workflows/release.yml` checks, builds, publishes to npm with provenance and makes the GitHub release.
 
-One-time npm setup, by a maintainer in the npm web UI: create the `@virtrigaud` scope, publish the first version by hand, then add a trusted publisher (organisation `virtrigaud`, repository `design`, workflow `release.yml`). No npm token is ever stored in the repository.
+One-time npm setup, by a maintainer in the npm web UI: create the `@virtrigaud` scope, publish the first version by hand, then add a trusted publisher (organisation `VirtRigaud`, repository `design`, workflow `release.yml`). No npm token is ever stored in the repository.

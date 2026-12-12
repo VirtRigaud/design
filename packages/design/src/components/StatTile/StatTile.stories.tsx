@@ -43,7 +43,7 @@ export const Tones: Story = {
 };
 
 export const Mono: Story = {
-  args: { label: "Manager", value: "v0.4.2", unit: undefined, detail: "virtrigaud-system", mono: true },
+  args: { label: "Manager", value: "v0.4.3", unit: undefined, detail: "virtrigaud-system", mono: true },
 };
 
 export const SummaryBand: Story = {

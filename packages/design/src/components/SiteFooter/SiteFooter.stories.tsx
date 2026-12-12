@@ -42,7 +42,7 @@ const meta = {
       },
     ],
     legal: "Apache-2.0 · The VirtRigaud authors",
-    note: "v0.4.2",
+    note: "v0.4.3",
   },
 } satisfies Meta<typeof SiteFooter>;
 

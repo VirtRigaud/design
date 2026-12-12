@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtRigaud Console: app-01</title>
+<meta name="description" content="A proposed operator console: one virtual machine.">
+<link rel="icon" type="image/svg+xml" href="packages/design/src/assets/logos/virtrigaud-icon-small-light.svg">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  /* Operator console: a sidebar, one content column. Every value maps to a field that kubectl shows. */
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+  .side { position: sticky; top: 0; align-self: start; height: 100vh; background: var(--side); border-right: 1px solid var(--line); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-24); }
+  .side img { height: 30px; width: auto; display: block; margin: var(--space-4) var(--space-8); }
+  .side h2 { margin: 0 0 var(--space-8); padding: 0 var(--space-12); }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .vr .side li a:not(.vr-btn) { display: flex; justify-content: space-between; align-items: center; padding: 7px var(--space-12); border-radius: var(--radius-base); text-decoration: none; color: var(--sub); font-size: var(--text-label); font-weight: var(--font-weight-medium); }
+  .vr .side li a:not(.vr-btn):hover { background: var(--hover); color: var(--ink); }
+  .vr .side li a[aria-current]:not(.vr-btn) { background: var(--surface); color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); font-weight: var(--font-weight-semibold); }
+  .side .n { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .note { margin-top: auto; padding: var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-base); color: var(--sub); font-size: var(--text-min); line-height: 1.5; }
+  .note strong { display: block; color: var(--ink); }
+
+  main { padding: var(--space-32) max(16px, var(--space-32)) var(--space-64); display: grid; gap: var(--space-24); align-content: start; min-width: 0; max-width: 1280px; }
+  .crumbs { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .crumbs a:not(.vr-btn) { color: var(--link); }
+  .page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-16); }
+  .page-head > div:first-child { display: grid; gap: var(--space-8); }
+  .page-head h1, .page-head p { margin: 0; }
+  .page-head h1 { font-size: var(--text-h2); }
+  .page-head p { color: var(--sub); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-16); }
+  .tile { display: grid; gap: var(--space-4); padding: var(--space-16); }
+  .tile b { font-size: var(--text-h2); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .tile small { color: var(--muted); font-size: var(--text-min); }
+  .tile > span { color: var(--sub); font-size: var(--text-label); }
+
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .filters .vr-input { width: 240px; }
+  .filters .vr-select { width: auto; min-width: 150px; }
+  .filters .count { margin-left: auto; color: var(--muted); font-size: var(--text-label); }
+  .vr-table td { white-space: nowrap; }
+  .vr-table .vr-code-name { font-family: var(--font-mono); font-size: var(--text-mono); }
+  .dim { color: var(--muted); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); color: var(--muted); font-size: var(--text-min); font-family: var(--font-mono); }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+  .stack { display: grid; gap: var(--space-16); min-width: 0; }
+  .vr-card { display: grid; gap: var(--space-16); align-content: start; min-width: 0; }
+  .vr-card h2 { margin: 0; }
+  .vr-kv dd { overflow-wrap: anywhere; }
+  .cond { list-style: none; margin: 0; padding: 0; display: grid; }
+  .cond li { display: grid; grid-template-columns: minmax(130px, auto) minmax(0, 1fr); gap: var(--space-4) var(--space-16); padding: var(--space-12) 0; border-top: 1px solid var(--line); }
+  .cond li:first-child { border-top: 0; padding-top: 0; }
+  .cond p { margin: 0; color: var(--sub); font-size: var(--text-label); line-height: 1.5; }
+  .cond code { display: block; color: var(--ink); font-family: var(--font-mono); font-size: var(--text-min); }
+  .c { color: var(--code-muted); }
+
+  @media (max-width: 900px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); gap: var(--space-12); }
+    .side ul { display: flex; flex-wrap: wrap; }
+    .side h2 { display: none; }
+    .note { margin-top: 0; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .filters .vr-input, .filters .vr-select { flex: 1 1 140px; width: auto; }
+    .filters .count { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 480px) { .cond li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="vr">
+<div class="app">
+  <aside class="side">
+    <a href="VirtRigaud%20-%20Homepage.html" aria-label="VirtRigaud home"><img data-vr-logo="inline" src="packages/design/src/assets/logos/virtrigaud-inline-light.svg" alt="VirtRigaud"></a>
+    <nav aria-label="Workloads"><h2 class="vr-overline">Workloads</h2><ul><li><a href="VirtRigaud%20Console%20-%20Virtual%20Machines.html" aria-current="page">Virtual machines<span class="n">9</span></a></li><li><a href="#">Migrations<span class="n">1</span></a></li><li><a href="#">Snapshots<span class="n">4</span></a></li></ul></nav>
+    <nav aria-label="Platform"><h2 class="vr-overline">Platform</h2><ul><li><a href="#">Providers<span class="n">3</span></a></li><li><a href="#">Classes<span class="n">3</span></a></li><li><a href="#">Images<span class="n">2</span></a></li></ul></nav>
+    <div class="note"><strong>Proposal</strong>VirtRigaud has no console today. Every value here is a field kubectl already shows.</div>
+  </aside>
+  <main>
+    <div class="page-head">
+      <div><span class="crumbs"><a href="VirtRigaud%20Console%20-%20Virtual%20Machines.html">Virtual machines</a> / app-01</span><div class="row"><h1 class="vr-h1">app-01</h1><span class="vr-status vr-tone-progress" data-pulse>Reconfiguring</span></div><p>web-tier on libvirt-lab, 192.0.2.21</p></div>
+      <div class="row"><button class="vr-btn vr-btn--secondary vr-btn--sm" type="button" data-vr-theme-toggle>Dark theme</button><button class="vr-btn vr-btn--secondary" type="button">Take snapshot</button><button class="vr-btn vr-btn--secondary" type="button">Migrate</button><button class="vr-btn vr-btn--danger" type="button">Delete VM</button></div>
+    </div>
+
+    <div class="vr-alert vr-tone-warning">
+      <span class="vr-alert__title">A change is waiting for a restart</span>
+      <span class="vr-alert__body">Memory grows from 4Gi to 8Gi the next time app-01 is powered off and on. A reboot inside the guest does not apply it.</span>
+    </div>
+
+    <div class="cols">
+      <div class="stack">
+        <section class="vr-card"><h2 class="vr-h3">Conditions</h2><ul class="cond"><li><span class="vr-status vr-tone-ready">Ready</span><div><code>True · ReconcileSuccess</code><p>The VM exists and matches its spec, apart from the pending change.</p></div></li><li><span class="vr-status vr-tone-progress">Reconfiguring</span><div><code>True · RestartRequired</code><p>Memory is set in the VM&#39;s definition and takes effect at the next power cycle.</p></div></li></ul></section>
+        <section class="vr-card"><h2 class="vr-h3">Snapshots</h2><div class="vr-table-wrap"><table class="vr-table" aria-label="Snapshots"><thead><tr><th scope="col">Name</th><th scope="col">Phase</th><th scope="col">Created</th></tr></thead><tbody><tr><td class="vr-code-name">app-01-before-upgrade</td><td><span class="vr-status vr-tone-ready">Ready</span></td><td>2026-12-10 21:14</td></tr><tr><td class="vr-code-name">app-01-weekly</td><td><span class="vr-status vr-tone-ready">Ready</span></td><td>2026-12-06 03:00</td></tr></tbody></table></div></section>
+        <div class="vr-terminal"><div class="vr-terminal__bar">app-01.yaml</div>
+<pre tabindex="0">spec:
+  providerRef:
+    name: libvirt-lab
+  classRef:
+    name: web-tier
+  imageRef:
+    name: debian-12
+  resources:
+    memoryMiB: 8192  <span class="c"># was 4096</span>
+  powerState: "On"</pre></div>
+      </div>
+      <div class="stack">
+        <section class="vr-card"><h2 class="vr-h3">Resources</h2><dl class="vr-kv"><dt>CPU</dt><dd>2</dd><dt>Memory</dt><dd>4Gi, 8Gi after restart</dd><dt>Firmware</dt><dd>UEFI</dd><dt>Power</dt><dd><span class="vr-status vr-tone-ready">On</span></dd><dt>IPs</dt><dd>192.0.2.21</dd></dl></section>
+        <section class="vr-card"><h2 class="vr-h3">Placement</h2><dl class="vr-kv"><dt>Provider</dt><dd>libvirt-lab</dd><dt>Type</dt><dd>libvirt</dd><dt>Class</dt><dd>web-tier</dd><dt>Image</dt><dd>debian-12</dd><dt>Network</dt><dd>default</dd></dl></section>
+        <section class="vr-card"><h2 class="vr-h3">Identity</h2><dl class="vr-kv"><dt>Namespace</dt><dd>default</dd><dt>VM ID</dt><dd>app-01</dd><dt>Created</dt><dd>2026-11-30 09:42</dd></dl></section>
+      </div>
+    </div>
+    <div class="foot"><span>kubectl get virtualmachine app-01 -o yaml</span><span>Sample data</span></div>
+  </main>
+</div>
+
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-vr-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-vr-logo]')) img.src = `packages/design/src/assets/logos/virtrigaud-${img.dataset.vrLogo}-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-vr-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

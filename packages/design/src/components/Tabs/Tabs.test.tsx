@@ -9,7 +9,7 @@ function HostTabs() {
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="hardware">Hardware</TabsTrigger>
       </TabsList>
-      <TabsContent value="overview">BMC https://vcenter.example.com</TabsContent>
+      <TabsContent value="overview">Provider libvirt-lab</TabsContent>
       <TabsContent value="hardware">512 GiB</TabsContent>
     </Tabs>
   );
@@ -21,7 +21,7 @@ describe("Tabs", () => {
     const overview = screen.getByRole("tab", { name: "Overview" });
     expect(overview).toHaveAttribute("aria-selected", "true");
     expect(overview.className).toContain("data-[state=active]:border-accent-line");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("BMC https://vcenter.example.com");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("Provider libvirt-lab");
   });
 
   it("moves with the arrow keys and switches on click", async () => {
@@ -31,6 +31,6 @@ describe("Tabs", () => {
     expect(screen.getByRole("tab", { name: "Hardware" })).toHaveFocus();
     expect(screen.getByRole("tabpanel")).toHaveTextContent("512 GiB");
     await userEvent.click(screen.getByRole("tab", { name: "Overview" }));
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("BMC");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("Provider");
   });
 });

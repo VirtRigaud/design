@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtRigaud</title>
+<meta name="description" content="VirtRigaud manages virtual machines on vSphere, libvirt/KVM and Proxmox VE as Kubernetes resources.">
+<link rel="icon" type="image/svg+xml" href="packages/design/src/assets/logos/virtrigaud-icon-small-light.svg">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  /* Proposal for the project site. One reading width, bands separated by hairlines, no imagery but the mark and its layers. */
+  .wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 max(16px, var(--space-32)); }
+  .proposal { background: var(--raised); color: var(--sub); font-size: var(--text-min); font-family: var(--font-mono); text-align: center; padding: var(--space-8) 16px; }
+  .vr .plain:not(.vr-btn) { text-decoration: none; color: var(--sub); font-size: var(--text-label); }
+  .vr .plain:not(.vr-btn):hover { color: var(--ink); }
+
+  .top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); height: 64px; }
+  .top img { height: 32px; width: auto; display: block; }
+  .top nav { display: flex; align-items: center; gap: var(--space-24); }
+  .top nav .plain { font-weight: var(--text-label-weight); }
+
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero > svg { position: absolute; right: 0; top: 0; height: 100%; width: 58%; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-64); align-items: center; padding-top: 112px; padding-bottom: 112px; }
+  .hero-copy { display: grid; gap: var(--space-24); justify-items: start; }
+  .hero-copy > * { margin: 0; }
+  .hero-copy .vr-lead { max-width: 33rem; }
+  .hero .vr-terminal { min-width: 0; outline: 6px solid var(--bg); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+  .vr a.vr-btn { text-decoration: none; }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+
+  section.band { padding: var(--space-96) 0; border-bottom: 1px solid var(--line); }
+  section.band--raised { background: var(--surface); }
+  .band-head { display: grid; gap: var(--space-12); max-width: 44rem; margin-bottom: var(--space-48); }
+  .band-head > * { margin: 0; }
+  .band-head p { color: var(--sub); font-size: var(--text-body-lg); }
+
+  .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-48); }
+  .flow > div { display: grid; gap: var(--space-12); align-content: start; border-top: 3px solid var(--line-strong); padding-top: var(--space-24); }
+  .flow > div:nth-child(2) { border-top-color: var(--signal); }
+  .flow > div:nth-child(3) { border-top-color: var(--accent); }
+  .flow h3, .flow p { margin: 0; }
+  .flow p { color: var(--sub); }
+  .flow .n { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+
+  .table-foot { margin: var(--space-16) 0 0; color: var(--muted); font-size: var(--text-label); }
+  .vr .vr-table td:first-child { font-weight: var(--font-weight-medium); }
+
+  .move { display: grid; gap: var(--space-32); }
+  .move-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-48); align-items: start; }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-24); }
+  .points li { display: grid; gap: var(--space-4); padding-left: var(--space-24); border-left: 1px solid var(--line); }
+  .points span { color: var(--sub); }
+
+  .cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  .cells > div { background: var(--surface); padding: var(--space-24); display: grid; gap: var(--space-8); align-content: start; }
+  .cells h3, .cells p { margin: 0; }
+  .cells p { color: var(--sub); font-size: var(--text-label); line-height: 1.55; }
+
+  .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-64); align-items: center; }
+  .start .band-head { margin: 0; justify-items: start; gap: var(--space-24); }
+  .c { color: var(--code-muted); }
+
+  footer { background: var(--deep); padding: var(--space-64) 0 var(--space-48); }
+  footer .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: var(--space-48); align-items: start; }
+  footer img { height: 32px; width: auto; display: block; }
+  footer p { margin: var(--space-16) 0 0; color: var(--code-muted); font-size: var(--text-label); max-width: 26rem; line-height: 1.55; }
+  .foot-links { display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-12) var(--space-48); }
+  .vr .foot-links a:not(.vr-btn) { color: var(--code-ink); text-decoration: none; font-size: var(--text-label); }
+  .vr .foot-links a:not(.vr-btn):hover { text-decoration: underline; }
+
+  @media (max-width: 960px) {
+    .hero .wrap, .start, .move-in, .flow { grid-template-columns: minmax(0, 1fr); gap: var(--space-48); }
+    .hero > svg { width: 100%; height: 300px; top: auto; bottom: 0; }
+  }
+  @media (max-width: 640px) {
+    .top nav a.hide-sm { display: none; }
+    .hero .wrap { padding-top: var(--space-48); padding-bottom: var(--space-64); }
+    section.band { padding: var(--space-64) 0; }
+    .vr-display { font-size: 42px; }
+    .vr-h1 { font-size: var(--text-h2); }
+    footer .wrap { grid-template-columns: minmax(0, 1fr); }
+    .foot-links { grid-template-columns: repeat(2, auto); justify-content: start; }
+  }
+</style>
+</head>
+<body class="vr">
+<div class="proposal">Proposal for the VirtRigaud homepage. The live site is virtrigaud.io.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" aria-label="VirtRigaud home"><img data-vr-logo="inline" src="packages/design/src/assets/logos/virtrigaud-inline-light.svg" alt="VirtRigaud"></a>
+    <nav aria-label="Site">
+      <a class="plain hide-sm" href="#how">How it works</a>
+      <a class="plain hide-sm" href="#migrate">Migration</a>
+      <a class="plain hide-sm" href="VirtRigaud%20Docs%20-%20Product%20Page.html">Docs</a>
+      <a class="plain hide-sm" href="https://github.com/VirtRigaud/virtrigaud">GitHub</a>
+      <button class="vr-btn vr-btn--secondary vr-btn--sm" type="button" data-vr-theme-toggle>Dark theme</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <svg viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g><path d="M150,-60.00L300.40,-117.81L300.40,-54.81L150,3.00z" fill="var(--line)"/><path d="M300,-117.81L450.40,-60.00L450.40,3.00L300,-54.81z" fill="var(--raised)"/><path d="M450,-60.00L600.40,-117.81L600.40,-54.81L450,3.00z" fill="var(--line)"/><path d="M600,-117.81L750.40,-60.00L750.40,3.00L600,-54.81z" fill="var(--raised)"/><path d="M750,-60.00L900.40,-117.81L900.40,-54.81L750,3.00z" fill="var(--line)"/><path d="M900,-117.81L1050.40,-60.00L1050.40,3.00L900,-54.81z" fill="var(--raised)"/></g><g><path d="M450,5.00L600.40,-52.81L600.40,-25.81L450,32.00z" fill="var(--raised)"/><path d="M600,-52.81L750.40,5.00L750.40,32.00L600,-25.81z" fill="var(--inner)"/><path d="M750,5.00L900.40,-52.81L900.40,-25.81L750,32.00z" fill="var(--raised)"/><path d="M900,-52.81L1050.40,5.00L1050.40,32.00L900,-25.81z" fill="var(--inner)"/></g><g><path d="M450,34.00L600.40,-23.81L600.40,27.19L450,85.00z" fill="var(--raised)"/><path d="M600,-23.81L750.40,34.00L750.40,85.00L600,27.19z" fill="var(--line)"/><path d="M750,34.00L900.40,-23.81L900.40,27.19L750,85.00z" fill="var(--raised)"/><path d="M900,-23.81L1050.40,34.00L1050.40,85.00L900,27.19z" fill="var(--line)"/></g><g><path d="M450,87.00L600.40,29.19L600.40,50.19L450,108.00z" fill="var(--line)"/><path d="M600,29.19L750.40,87.00L750.40,108.00L600,50.19z" fill="var(--raised)"/><path d="M750,87.00L900.40,29.19L900.40,50.19L750,108.00z" fill="var(--line)"/><path d="M900,29.19L1050.40,87.00L1050.40,108.00L900,50.19z" fill="var(--raised)"/></g><g><path d="M150,110.00L300.40,52.19L300.40,91.19L150,149.00z" fill="var(--raised)"/><path d="M300,52.19L450.40,110.00L450.40,149.00L300,91.19z" fill="var(--inner)"/><path d="M450,110.00L600.40,52.19L600.40,91.19L450,149.00z" fill="var(--raised)"/><path d="M600,52.19L750.40,110.00L750.40,149.00L600,91.19z" fill="var(--inner)"/><path d="M750,110.00L900.40,52.19L900.40,91.19L750,149.00z" fill="var(--raised)"/><path d="M900,52.19L1050.40,110.00L1050.40,149.00L900,91.19z" fill="var(--inner)"/></g><g><path d="M150,151.00L300.40,93.19L300.40,108.19L150,166.00z" fill="var(--raised)"/><path d="M300,93.19L450.40,151.00L450.40,166.00L300,108.19z" fill="var(--line)"/><path d="M450,151.00L600.40,93.19L600.40,108.19L450,166.00z" fill="var(--raised)"/><path d="M600,93.19L750.40,151.00L750.40,166.00L600,108.19z" fill="var(--line)"/><path d="M750,151.00L900.40,93.19L900.40,108.19L750,166.00z" fill="var(--raised)"/><path d="M900,93.19L1050.40,151.00L1050.40,166.00L900,108.19z" fill="var(--line)"/></g><g><path d="M300,110.19L450.40,168.00L450.40,228.00L300,170.19z" fill="var(--accent)"/><path d="M450,168.00L600.40,110.19L600.40,170.19L450,228.00z" fill="var(--accent-hover)"/><path d="M600,110.19L750.40,168.00L750.40,228.00L600,170.19z" fill="var(--accent)"/><path d="M750,168.00L900.40,110.19L900.40,170.19L750,228.00z" fill="var(--accent-hover)"/><path d="M900,110.19L1050.40,168.00L1050.40,228.00L900,170.19z" fill="var(--accent)"/></g><g><path d="M300,172.19L450.40,230.00L450.40,243.50L300,185.69z" fill="var(--signal)"/><path d="M450,230.00L600.40,172.19L600.40,185.69L450,243.50z" fill="var(--signal)"/><path d="M600,172.19L750.40,230.00L750.40,243.50L600,185.69z" fill="var(--signal)"/><path d="M750,230.00L900.40,172.19L900.40,185.69L750,243.50z" fill="var(--signal)"/><path d="M900,172.19L1050.40,230.00L1050.40,243.50L900,185.69z" fill="var(--signal)"/></g><g><path d="M300,187.69L450.40,245.50L450.40,296.50L300,238.69z" fill="var(--line)"/><path d="M450,245.50L600.40,187.69L600.40,238.69L450,296.50z" fill="var(--raised)"/><path d="M600,187.69L750.40,245.50L750.40,296.50L600,238.69z" fill="var(--line)"/><path d="M750,245.50L900.40,187.69L900.40,238.69L750,296.50z" fill="var(--raised)"/><path d="M900,187.69L1050.40,245.50L1050.40,296.50L900,238.69z" fill="var(--line)"/></g><g><path d="M150,298.50L300.40,240.69L300.40,261.69L150,319.50z" fill="var(--line)"/><path d="M300,240.69L450.40,298.50L450.40,319.50L300,261.69z" fill="var(--raised)"/><path d="M450,298.50L600.40,240.69L600.40,261.69L450,319.50z" fill="var(--line)"/><path d="M600,240.69L750.40,298.50L750.40,319.50L600,261.69z" fill="var(--raised)"/><path d="M750,298.50L900.40,240.69L900.40,261.69L750,319.50z" fill="var(--line)"/><path d="M900,240.69L1050.40,298.50L1050.40,319.50L900,261.69z" fill="var(--raised)"/></g><g><path d="M0,263.69L150.40,321.50L150.40,360.50L0,302.69z" fill="var(--inner)"/><path d="M150,321.50L300.40,263.69L300.40,302.69L150,360.50z" fill="var(--raised)"/><path d="M300,263.69L450.40,321.50L450.40,360.50L300,302.69z" fill="var(--inner)"/><path d="M450,321.50L600.40,263.69L600.40,302.69L450,360.50z" fill="var(--raised)"/><path d="M600,263.69L750.40,321.50L750.40,360.50L600,302.69z" fill="var(--inner)"/><path d="M750,321.50L900.40,263.69L900.40,302.69L750,360.50z" fill="var(--raised)"/><path d="M900,263.69L1050.40,321.50L1050.40,360.50L900,302.69z" fill="var(--inner)"/></g><g><path d="M300,304.69L450.40,362.50L450.40,377.50L300,319.69z" fill="var(--line)"/><path d="M450,362.50L600.40,304.69L600.40,319.69L450,377.50z" fill="var(--raised)"/><path d="M600,304.69L750.40,362.50L750.40,377.50L600,319.69z" fill="var(--line)"/><path d="M750,362.50L900.40,304.69L900.40,319.69L750,377.50z" fill="var(--raised)"/><path d="M900,304.69L1050.40,362.50L1050.40,377.50L900,319.69z" fill="var(--line)"/></g><g><path d="M450,379.50L600.40,321.69L600.40,384.69L450,442.50z" fill="var(--line)"/><path d="M600,321.69L750.40,379.50L750.40,442.50L600,384.69z" fill="var(--raised)"/><path d="M750,379.50L900.40,321.69L900.40,384.69L750,442.50z" fill="var(--line)"/><path d="M900,321.69L1050.40,379.50L1050.40,442.50L900,384.69z" fill="var(--raised)"/></g><g><path d="M300,386.69L450.40,444.50L450.40,471.50L300,413.69z" fill="var(--inner)"/><path d="M450,444.50L600.40,386.69L600.40,413.69L450,471.50z" fill="var(--raised)"/><path d="M600,386.69L750.40,444.50L750.40,471.50L600,413.69z" fill="var(--inner)"/><path d="M750,444.50L900.40,386.69L900.40,413.69L750,471.50z" fill="var(--raised)"/><path d="M900,386.69L1050.40,444.50L1050.40,471.50L900,413.69z" fill="var(--inner)"/></g><g><path d="M300,415.69L450.40,473.50L450.40,524.50L300,466.69z" fill="var(--line)"/><path d="M450,473.50L600.40,415.69L600.40,466.69L450,524.50z" fill="var(--raised)"/><path d="M600,415.69L750.40,473.50L750.40,524.50L600,466.69z" fill="var(--line)"/><path d="M750,473.50L900.40,415.69L900.40,466.69L750,524.50z" fill="var(--raised)"/><path d="M900,415.69L1050.40,473.50L1050.40,524.50L900,466.69z" fill="var(--line)"/></g><g><path d="M300,468.69L450.40,526.50L450.40,547.50L300,489.69z" fill="var(--raised)"/><path d="M450,526.50L600.40,468.69L600.40,489.69L450,547.50z" fill="var(--line)"/><path d="M600,468.69L750.40,526.50L750.40,547.50L600,489.69z" fill="var(--raised)"/><path d="M750,526.50L900.40,468.69L900.40,489.69L750,547.50z" fill="var(--line)"/><path d="M900,468.69L1050.40,526.50L1050.40,547.50L900,489.69z" fill="var(--raised)"/></g><g><path d="M150,549.50L300.40,491.69L300.40,530.69L150,588.50z" fill="var(--raised)"/><path d="M300,491.69L450.40,549.50L450.40,588.50L300,530.69z" fill="var(--inner)"/><path d="M450,549.50L600.40,491.69L600.40,530.69L450,588.50z" fill="var(--raised)"/><path d="M600,491.69L750.40,549.50L750.40,588.50L600,530.69z" fill="var(--inner)"/><path d="M750,549.50L900.40,491.69L900.40,530.69L750,588.50z" fill="var(--raised)"/><path d="M900,491.69L1050.40,549.50L1050.40,588.50L900,530.69z" fill="var(--inner)"/></g><g><path d="M150,590.50L300.40,532.69L300.40,547.69L150,605.50z" fill="var(--raised)"/><path d="M300,532.69L450.40,590.50L450.40,605.50L300,547.69z" fill="var(--line)"/><path d="M450,590.50L600.40,532.69L600.40,547.69L450,605.50z" fill="var(--raised)"/><path d="M600,532.69L750.40,590.50L750.40,605.50L600,547.69z" fill="var(--line)"/><path d="M750,590.50L900.40,532.69L900.40,547.69L750,605.50z" fill="var(--raised)"/><path d="M900,532.69L1050.40,590.50L1050.40,605.50L900,547.69z" fill="var(--line)"/></g><g><path d="M300,549.69L450.40,607.50L450.40,670.50L300,612.69z" fill="var(--raised)"/><path d="M450,607.50L600.40,549.69L600.40,612.69L450,670.50z" fill="var(--line)"/><path d="M600,549.69L750.40,607.50L750.40,670.50L600,612.69z" fill="var(--raised)"/><path d="M750,607.50L900.40,549.69L900.40,612.69L750,670.50z" fill="var(--line)"/><path d="M900,549.69L1050.40,607.50L1050.40,670.50L900,612.69z" fill="var(--raised)"/></g><g><path d="M450,672.50L600.40,614.69L600.40,641.69L450,699.50z" fill="var(--raised)"/><path d="M600,614.69L750.40,672.50L750.40,699.50L600,641.69z" fill="var(--inner)"/><path d="M750,672.50L900.40,614.69L900.40,641.69L750,699.50z" fill="var(--raised)"/><path d="M900,614.69L1050.40,672.50L1050.40,699.50L900,641.69z" fill="var(--inner)"/></g></svg>
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="vr-overline">Kubernetes operator</span>
+        <h1 class="vr-display">One API for the VMs you already run</h1>
+        <p class="vr-lead">VirtRigaud manages virtual machines on vSphere, libvirt/KVM and Proxmox VE as Kubernetes resources, and moves them from one to another.</p>
+        <div class="actions">
+          <a class="vr-btn vr-btn--primary vr-btn--lg" href="VirtRigaud%20Docs%20-%20Product%20Page.html#quickstart">Get started</a>
+          <a class="vr-btn vr-btn--secondary vr-btn--lg" href="VirtRigaud%20Docs%20-%20Product%20Page.html">Read the docs</a>
+        </div>
+        <div class="facts"><span>v0.4.3</span><span>Apache-2.0</span><span>Signed images, with SBOMs</span><span>infra.virtrigaud.io/v1beta1</span></div>
+      </div>
+      <div class="vr-terminal"><div class="vr-terminal__bar">kubectl</div>
+<pre tabindex="0"><span class="vr-prompt">$ </span>kubectl get virtualmachines
+NAME       PHASE          PROVIDER       IPS
+web-01     Running        vsphere-prod   192.0.2.11
+web-02     Running        pve-lab        192.0.2.12
+db-01      Stopped        vsphere-prod
+app-01     Provisioning   libvirt-lab
+<span class="vr-prompt">$ </span>kubectl get vmmigration web-02-to-vsphere
+NAME                SOURCE   TARGET            PHASE
+web-02-to-vsphere   web-02   web-02-migrated   Importing</pre></div>
+    </div>
+  </div>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="band-head">
+        <span class="vr-overline">How it works</span>
+        <h2 class="vr-h1">Three layers, each with one job</h2>
+        <p>The manager never talks to a hypervisor, and a provider never sees another provider's credentials.</p>
+      </div>
+      <div class="flow">
+        <div><span class="n">01 · Kubernetes</span><h3 class="vr-h3">You write resources</h3><p>A VirtualMachine names a Provider, a class and an image. Use kubectl, GitOps or RBAC as you do for everything else in the cluster.</p></div>
+        <div><span class="n">02 · Manager</span><h3 class="vr-h3">The manager reconciles</h3><p>It compares what you asked for with what is there, records every phase and condition, and calls the provider over gRPC.</p></div>
+        <div><span class="n">03 · Provider</span><h3 class="vr-h3">A provider does the work</h3><p>One pod for each Provider resource, with its own credentials and its own connection to vCenter, libvirt or Proxmox VE.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--raised" id="migrate">
+    <div class="wrap">
+      <div class="band-head">
+        <span class="vr-overline">Migration</span>
+        <h2 class="vr-h1">Change hypervisor, keep the VM</h2>
+        <p>A VMMigration moves a VM's disk between providers through S3 or NFS storage you control. All three providers work as source and as target.</p>
+      </div>
+      <div class="move">
+        <ol class="vr-phases" aria-label="Migration phases">
+          <li class="vr-phase" data-state="done">Validating</li>
+          <li class="vr-phase" data-state="done">Snapshotting</li>
+          <li class="vr-phase" data-state="done">Exporting</li>
+          <li class="vr-phase" data-state="current" aria-current="step">Importing</li>
+          <li class="vr-phase">Creating</li>
+          <li class="vr-phase">Validating-Target</li>
+          <li class="vr-phase">Ready</li>
+        </ol>
+        <div class="move-in">
+          <ul class="points">
+            <li><strong>The source is kept</strong><span>Nothing deletes the original VM unless you set deleteAfterMigration.</span></li>
+            <li><strong>The disk is checked</strong><span>With verifyChecksums, a disk that changed on the way fails the migration.</span></li>
+            <li><strong>You can watch it</strong><span>Every step is a phase on the resource, with a message that says what it waits for.</span></li>
+          </ul>
+          <div class="vr-terminal"><div class="vr-terminal__bar">app-01-to-vsphere.yaml</div>
+<pre tabindex="0">apiVersion: infra.virtrigaud.io/v1beta1
+kind: VMMigration
+metadata:
+  name: app-01-to-vsphere
+spec:
+  source:
+    vmRef:
+      name: app-01
+  target:
+    name: app-01-migrated
+    providerRef:
+      name: vsphere-prod
+  storage:
+    type: s3
+    s3:
+      bucket: vm-migrations
+      endpoint: https://s3.example.com
+      credentialsSecretRef:
+        name: s3-migration-credentials
+  options:
+    verifyChecksums: true</pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head">
+        <span class="vr-overline">Providers</span>
+        <h2 class="vr-h1">One API, honest differences</h2>
+        <p>Every provider declares what it can do. A request it cannot meet, such as a linked clone on libvirt, is refused with a reason.</p>
+      </div>
+      <div class="vr-table-wrap"><table class="vr-table">
+        <thead><tr><th scope="col">What you can do</th><th scope="col">vSphere</th><th scope="col">libvirt / KVM</th><th scope="col">Proxmox VE</th></tr></thead>
+        <tbody>
+          <tr><td>Create, delete and power</td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td></tr>
+          <tr><td>CPU and memory changes</td><td><span class="vr-status vr-tone-warning">With limits</span></td><td><span class="vr-status vr-tone-warning">With limits</span></td><td><span class="vr-status vr-tone-warning">With limits</span></td></tr>
+          <tr><td>Disks beyond the root disk</td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-idle">No</span></td><td><span class="vr-status vr-tone-idle">No</span></td></tr>
+          <tr><td>More than one network</td><td><span class="vr-status vr-tone-idle">No</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td></tr>
+          <tr><td>Snapshots, with or without memory</td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td></tr>
+          <tr><td>Full clones</td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-warning">Source must be off</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td></tr>
+          <tr><td>Linked clones</td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-idle">No</span></td><td><span class="vr-status vr-tone-idle">No</span></td></tr>
+          <tr><td>Migration over S3, as source and target</td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td><td><span class="vr-status vr-tone-ready">Yes</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="table-foot">This table is a summary. The capabilities matrix in the docs is the reference.</p>
+    </div>
+  </section>
+
+  <section class="band band--raised">
+    <div class="wrap">
+      <div class="band-head">
+        <span class="vr-overline">Operate</span>
+        <h2 class="vr-h1">Made to be run by someone else at night</h2>
+      </div>
+      <div class="cells">
+        <div><h3 class="vr-h3">Isolated credentials</h3><p>Each provider pod mounts only its own Secret. A Provider serves another namespace only when you allow it.</p></div>
+        <div><h3 class="vr-h3">TLS you have to decide</h3><p>A Provider with no TLS setting is not deployed. Plaintext is something you write down, not something you forget.</p></div>
+        <div><h3 class="vr-h3">Conditions that explain</h3><p>A VM that cannot start says why: a missing class, an unhealthy provider, a create whose outcome is unknown.</p></div>
+        <div><h3 class="vr-h3">Metrics and logs</h3><p>The manager exposes Prometheus metrics and writes structured logs, so it fits the monitoring you already have.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap start">
+      <div class="band-head">
+        <span class="vr-overline">Start</span>
+        <h2 class="vr-h1">Install it in two commands</h2>
+        <p>Then connect your first provider and create a VM.</p>
+        <a class="vr-btn vr-btn--primary vr-btn--lg" href="VirtRigaud%20Docs%20-%20Product%20Page.html#quickstart">Follow the quickstart</a>
+      </div>
+      <div class="vr-terminal"><div class="vr-terminal__bar">install</div>
+<pre tabindex="0"><span class="vr-prompt">$ </span>helm repo add virtrigaud https://virtrigaud.github.io/virtrigaud
+<span class="vr-prompt">$ </span>helm install virtrigaud virtrigaud/virtrigaud --version 0.4.3 \
+    -n virtrigaud-system --create-namespace
+<span class="vr-prompt">$ </span>kubectl get pods -n virtrigaud-system</pre></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="packages/design/src/assets/logos/virtrigaud-inline-dark.svg" alt="VirtRigaud"><p>Named after Mont Rigaud, in Québec. Apache-2.0.</p></div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="VirtRigaud%20Docs%20-%20Product%20Page.html">Docs</a><a href="https://github.com/VirtRigaud/virtrigaud">GitHub</a><a href="index.html">Design system</a>
+      <a href="VirtRigaud%20Docs%20-%20Product%20Page.html#quickstart">Quickstart</a><a href="https://github.com/VirtRigaud/virtrigaud/releases">Releases</a><a href="VirtRigaud%20-%20Naming.html">Naming</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-vr-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-vr-logo]')) img.src = `packages/design/src/assets/logos/virtrigaud-${img.dataset.vrLogo}-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-vr-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

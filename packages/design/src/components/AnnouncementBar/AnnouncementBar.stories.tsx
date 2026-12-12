@@ -15,7 +15,7 @@ const meta = {
     },
   },
   args: {
-    tag: "v0.4.2",
+    tag: "v0.4.3",
     children: "VirtRigaud moved to github.com/VirtRigaud, and images publish from ghcr.io/virtrigaud.",
     action: <a href="#release">Read the release notes</a>,
   },

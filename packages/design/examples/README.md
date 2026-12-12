@@ -9,7 +9,7 @@ repository.
 | ------------- | ------------------------------------------------------------------------------------------------------- |
 | `plain-html/` | A page with no build step: `tokens.css`, `fonts.css` and `components.css` (the `vr-` classes), both themes. |
 | `react-vite/` | A React app with no Tailwind of its own: the components plus `styles.css`, installed from the packed tarball. |
-| `go-embed/`   | A Go server that embeds the stylesheets and fonts in its binary and renders a hosts page with `html/template`. |
+| `go-embed/`   | A Go server that embeds the stylesheets and fonts in its binary and renders a virtual machines page with `html/template`. |
 
 All three need the package built first:
 

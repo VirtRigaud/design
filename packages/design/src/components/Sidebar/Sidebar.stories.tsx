@@ -36,7 +36,7 @@ export const Default: Story = {
       footer={
         <>
           <span className="font-mono">namespace default</span>
-          <span className="font-mono">v0.4.2</span>
+          <span className="font-mono">v0.4.3</span>
         </>
       }
     >

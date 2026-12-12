@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtRigaud design system</title>
+<meta name="description" content="The VirtRigaud design system: tokens, logos, components and pages.">
+<link rel="icon" type="image/svg+xml" href="packages/design/src/assets/logos/virtrigaud-icon-small-light.svg">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero > svg { position: absolute; right: 0; top: 0; height: 100%; width: 52%; }
+  .wrap { position: relative; max-width: var(--page-max); margin: 0 auto; padding: 0 max(16px, var(--space-32)); }
+  .head { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .head img { height: 34px; width: auto; display: block; }
+  .intro { display: grid; gap: var(--space-24); justify-items: start; max-width: 35rem; padding: var(--space-64) 0 var(--space-96); }
+  .intro > * { margin: 0; }
+  .vr a.vr-btn { text-decoration: none; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+  section { padding: var(--space-64) 0 0; }
+  section:last-child { padding-bottom: var(--space-96); }
+  section > h2 { margin: 0 0 var(--space-16); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .vr ul a:not(.vr-btn) { display: grid; gap: var(--space-4); align-content: start; height: 100%; padding: var(--space-24); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color var(--duration-fast) var(--ease-out); }
+  .vr ul a:not(.vr-btn):hover { border-color: var(--accent-line); }
+  ul strong { font-size: var(--text-h3); font-weight: var(--font-weight-semibold); letter-spacing: -0.01em; }
+  ul span { color: var(--sub); font-size: var(--text-label); line-height: 1.5; }
+  @media (max-width: 700px) { .hero > svg { opacity: 0.45; } .vr-display { font-size: 42px; } .intro { padding: var(--space-32) 0 var(--space-64); } }
+</style>
+</head>
+<body class="vr">
+<header class="hero"><svg viewBox="0 0 820 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g><path d="M137,-54.80L274.40,-107.60L274.40,-50.06L137,2.74z" fill="var(--line)"/><path d="M274,-107.60L411.40,-54.80L411.40,2.74L274,-50.06z" fill="var(--raised)"/><path d="M411,-54.80L548.40,-107.60L548.40,-50.06L411,2.74z" fill="var(--line)"/><path d="M548,-107.60L685.40,-54.80L685.40,2.74L548,-50.06z" fill="var(--raised)"/><path d="M685,-54.80L822.40,-107.60L822.40,-50.06L685,2.74z" fill="var(--line)"/><path d="M822,-107.60L959.40,-54.80L959.40,2.74L822,-50.06z" fill="var(--raised)"/></g><g><path d="M411,4.74L548.40,-48.06L548.40,-23.40L411,29.40z" fill="var(--raised)"/><path d="M548,-48.06L685.40,4.74L685.40,29.40L548,-23.40z" fill="var(--inner)"/><path d="M685,4.74L822.40,-48.06L822.40,-23.40L685,29.40z" fill="var(--raised)"/><path d="M822,-48.06L959.40,4.74L959.40,29.40L822,-23.40z" fill="var(--inner)"/></g><g><path d="M411,31.40L548.40,-21.40L548.40,25.18L411,77.98z" fill="var(--raised)"/><path d="M548,-21.40L685.40,31.40L685.40,77.98L548,25.18z" fill="var(--line)"/><path d="M685,31.40L822.40,-21.40L822.40,25.18L685,77.98z" fill="var(--raised)"/><path d="M822,-21.40L959.40,31.40L959.40,77.98L822,25.18z" fill="var(--line)"/></g><g><path d="M411,79.98L548.40,27.18L548.40,46.36L411,99.16z" fill="var(--line)"/><path d="M548,27.18L685.40,79.98L685.40,99.16L548,46.36z" fill="var(--raised)"/><path d="M685,79.98L822.40,27.18L822.40,46.36L685,99.16z" fill="var(--line)"/><path d="M822,27.18L959.40,79.98L959.40,99.16L822,46.36z" fill="var(--raised)"/></g><g><path d="M274,48.36L411.40,101.16L411.40,136.78L274,83.98z" fill="var(--inner)"/><path d="M411,101.16L548.40,48.36L548.40,83.98L411,136.78z" fill="var(--raised)"/><path d="M548,48.36L685.40,101.16L685.40,136.78L548,83.98z" fill="var(--inner)"/><path d="M685,101.16L822.40,48.36L822.40,83.98L685,136.78z" fill="var(--raised)"/><path d="M822,48.36L959.40,101.16L959.40,136.78L822,83.98z" fill="var(--inner)"/></g><g><path d="M137,138.78L274.40,85.98L274.40,99.68L137,152.48z" fill="var(--raised)"/><path d="M274,85.98L411.40,138.78L411.40,152.48L274,99.68z" fill="var(--line)"/><path d="M411,138.78L548.40,85.98L548.40,99.68L411,152.48z" fill="var(--raised)"/><path d="M548,85.98L685.40,138.78L685.40,152.48L548,99.68z" fill="var(--line)"/><path d="M685,138.78L822.40,85.98L822.40,99.68L685,152.48z" fill="var(--raised)"/><path d="M822,85.98L959.40,138.78L959.40,152.48L822,99.68z" fill="var(--line)"/></g><g><path d="M274,101.68L411.40,154.48L411.40,209.28L274,156.48z" fill="var(--accent)"/><path d="M411,154.48L548.40,101.68L548.40,156.48L411,209.28z" fill="var(--accent-hover)"/><path d="M548,101.68L685.40,154.48L685.40,209.28L548,156.48z" fill="var(--accent)"/><path d="M685,154.48L822.40,101.68L822.40,156.48L685,209.28z" fill="var(--accent-hover)"/><path d="M822,101.68L959.40,154.48L959.40,209.28L822,156.48z" fill="var(--accent)"/></g><g><path d="M274,158.48L411.40,211.28L411.40,223.61L274,170.81z" fill="var(--signal)"/><path d="M411,211.28L548.40,158.48L548.40,170.81L411,223.61z" fill="var(--signal)"/><path d="M548,158.48L685.40,211.28L685.40,223.61L548,170.81z" fill="var(--signal)"/><path d="M685,211.28L822.40,158.48L822.40,170.81L685,223.61z" fill="var(--signal)"/><path d="M822,158.48L959.40,211.28L959.40,223.61L822,170.81z" fill="var(--signal)"/></g><g><path d="M274,172.81L411.40,225.61L411.40,272.19L274,219.39z" fill="var(--line)"/><path d="M411,225.61L548.40,172.81L548.40,219.39L411,272.19z" fill="var(--raised)"/><path d="M548,172.81L685.40,225.61L685.40,272.19L548,219.39z" fill="var(--line)"/><path d="M685,225.61L822.40,172.81L822.40,219.39L685,272.19z" fill="var(--raised)"/><path d="M822,172.81L959.40,225.61L959.40,272.19L822,219.39z" fill="var(--line)"/></g><g><path d="M137,274.19L274.40,221.39L274.40,240.57L137,293.37z" fill="var(--line)"/><path d="M274,221.39L411.40,274.19L411.40,293.37L274,240.57z" fill="var(--raised)"/><path d="M411,274.19L548.40,221.39L548.40,240.57L411,293.37z" fill="var(--line)"/><path d="M548,221.39L685.40,274.19L685.40,293.37L548,240.57z" fill="var(--raised)"/><path d="M685,274.19L822.40,221.39L822.40,240.57L685,293.37z" fill="var(--line)"/><path d="M822,221.39L959.40,274.19L959.40,293.37L822,240.57z" fill="var(--raised)"/></g><g><path d="M137,295.37L274.40,242.57L274.40,278.19L137,330.99z" fill="var(--raised)"/><path d="M274,242.57L411.40,295.37L411.40,330.99L274,278.19z" fill="var(--inner)"/><path d="M411,295.37L548.40,242.57L548.40,278.19L411,330.99z" fill="var(--raised)"/><path d="M548,242.57L685.40,295.37L685.40,330.99L548,278.19z" fill="var(--inner)"/><path d="M685,295.37L822.40,242.57L822.40,278.19L685,330.99z" fill="var(--raised)"/><path d="M822,242.57L959.40,295.37L959.40,330.99L822,278.19z" fill="var(--inner)"/></g><g><path d="M411,332.99L548.40,280.19L548.40,293.89L411,346.69z" fill="var(--raised)"/><path d="M548,280.19L685.40,332.99L685.40,346.69L548,293.89z" fill="var(--line)"/><path d="M685,332.99L822.40,280.19L822.40,293.89L685,346.69z" fill="var(--raised)"/><path d="M822,280.19L959.40,332.99L959.40,346.69L822,293.89z" fill="var(--line)"/></g><g><path d="M411,348.69L548.40,295.89L548.40,353.43L411,406.23z" fill="var(--line)"/><path d="M548,295.89L685.40,348.69L685.40,406.23L548,353.43z" fill="var(--raised)"/><path d="M685,348.69L822.40,295.89L822.40,353.43L685,406.23z" fill="var(--line)"/><path d="M822,295.89L959.40,348.69L959.40,406.23L822,353.43z" fill="var(--raised)"/></g><g><path d="M274,355.43L411.40,408.23L411.40,432.89L274,380.09z" fill="var(--inner)"/><path d="M411,408.23L548.40,355.43L548.40,380.09L411,432.89z" fill="var(--raised)"/><path d="M548,355.43L685.40,408.23L685.40,432.89L548,380.09z" fill="var(--inner)"/><path d="M685,408.23L822.40,355.43L822.40,380.09L685,432.89z" fill="var(--raised)"/><path d="M822,355.43L959.40,408.23L959.40,432.89L822,380.09z" fill="var(--inner)"/></g><g><path d="M274,382.09L411.40,434.89L411.40,481.47L274,428.67z" fill="var(--line)"/><path d="M411,434.89L548.40,382.09L548.40,428.67L411,481.47z" fill="var(--raised)"/><path d="M548,382.09L685.40,434.89L685.40,481.47L548,428.67z" fill="var(--line)"/><path d="M685,434.89L822.40,382.09L822.40,428.67L685,481.47z" fill="var(--raised)"/><path d="M822,382.09L959.40,434.89L959.40,481.47L822,428.67z" fill="var(--line)"/></g><g><path d="M274,430.67L411.40,483.47L411.40,502.65L274,449.85z" fill="var(--raised)"/><path d="M411,483.47L548.40,430.67L548.40,449.85L411,502.65z" fill="var(--line)"/><path d="M548,430.67L685.40,483.47L685.40,502.65L548,449.85z" fill="var(--raised)"/><path d="M685,483.47L822.40,430.67L822.40,449.85L685,502.65z" fill="var(--line)"/><path d="M822,430.67L959.40,483.47L959.40,502.65L822,449.85z" fill="var(--raised)"/></g><g><path d="M137,504.65L274.40,451.85L274.40,487.47L137,540.27z" fill="var(--raised)"/><path d="M274,451.85L411.40,504.65L411.40,540.27L274,487.47z" fill="var(--inner)"/><path d="M411,504.65L548.40,451.85L548.40,487.47L411,540.27z" fill="var(--raised)"/><path d="M548,451.85L685.40,504.65L685.40,540.27L548,487.47z" fill="var(--inner)"/><path d="M685,504.65L822.40,451.85L822.40,487.47L685,540.27z" fill="var(--raised)"/><path d="M822,451.85L959.40,504.65L959.40,540.27L822,487.47z" fill="var(--inner)"/></g><g><path d="M137,542.27L274.40,489.47L274.40,503.17L137,555.97z" fill="var(--raised)"/><path d="M274,489.47L411.40,542.27L411.40,555.97L274,503.17z" fill="var(--line)"/><path d="M411,542.27L548.40,489.47L548.40,503.17L411,555.97z" fill="var(--raised)"/><path d="M548,489.47L685.40,542.27L685.40,555.97L548,503.17z" fill="var(--line)"/><path d="M685,542.27L822.40,489.47L822.40,503.17L685,555.97z" fill="var(--raised)"/><path d="M822,489.47L959.40,542.27L959.40,555.97L822,503.17z" fill="var(--line)"/></g><g><path d="M411,557.97L548.40,505.17L548.40,562.71L411,615.51z" fill="var(--line)"/><path d="M548,505.17L685.40,557.97L685.40,615.51L548,562.71z" fill="var(--raised)"/><path d="M685,557.97L822.40,505.17L822.40,562.71L685,615.51z" fill="var(--line)"/><path d="M822,505.17L959.40,557.97L959.40,615.51L822,562.71z" fill="var(--raised)"/></g></svg>
+  <div class="wrap"><div class="head"><img data-vr-logo="inline" src="packages/design/src/assets/logos/virtrigaud-inline-light.svg" alt="VirtRigaud"><button class="vr-btn vr-btn--secondary vr-btn--sm" type="button" data-vr-theme-toggle>Dark theme</button></div>
+  <div class="intro"><span class="vr-overline">Design system</span><h1 class="vr-display">One look for VirtRigaud</h1><p class="vr-lead">Tokens, logos, React components and plain CSS, and the pages built from them.</p><div class="row"><a class="vr-btn vr-btn--primary vr-btn--lg" href="storybook/">Open the Storybook</a><a class="vr-btn vr-btn--secondary vr-btn--lg" href="VirtRigaud%20-%20Foundations.html">See the foundations</a></div></div></div>
+</header>
+<main class="wrap">
+  <section><h2 class="vr-overline">Foundations</h2><ul>
+    <li><a href="VirtRigaud%20-%20Foundations.html"><strong>Foundations</strong><span>Logo, colour, status, type, space, pattern, components and voice.</span></a></li>
+    <li><a href="VirtRigaud%20-%20Naming.html"><strong>Naming</strong><span>VirtRigaud and virtrigaud, kinds and phases, before and after.</span></a></li>
+    <li><a href="docs/brand-book.md"><strong>Brand book</strong><span>The rules in prose.</span></a></li>
+    <li><a href="storybook/"><strong>Storybook</strong><span>Every React component, in both themes.</span></a></li>
+  </ul></section>
+  <section><h2 class="vr-overline">Screens</h2><ul>
+    <li><a href="VirtRigaud%20-%20Homepage.html"><strong>Homepage</strong><span>A proposal for the project site.</span></a></li>
+    <li><a href="VirtRigaud%20Docs%20-%20Product%20Page.html"><strong>Docs</strong><span>Docs landing: quickstart, migration and the custom resources.</span></a></li>
+    <li><a href="VirtRigaud%20Console%20-%20Virtual%20Machines.html"><strong>Console: Virtual machines</strong><span>A proposal: the VM list, with filters and tiles.</span></a></li>
+    <li><a href="VirtRigaud%20Console%20-%20VM%20Detail.html"><strong>Console: VM detail</strong><span>A proposal: one VM, its conditions, snapshots and manifest.</span></a></li>
+  </ul></section>
+  <section><h2 class="vr-overline">Talks</h2><ul>
+    <li><a href="VirtRigaud%20-%20Talk%20Deck.html"><strong>Talk deck</strong><span>Nine slides, 1920 by 1080, with PDF export.</span></a></li>
+    <li><a href="VirtRigaud%20-%20Presentations.html"><strong>Presentations</strong><span>Present, export, and build your own talk.</span></a></li>
+  </ul></section>
+  <section><h2 class="vr-overline">For tools</h2><ul>
+    <li><a href="packages/design/tokens.json"><strong>tokens.json</strong><span>The source of every value, in the W3C format.</span></a></li>
+    <li><a href="https://github.com/VirtRigaud/design/tree/main/packages/design/src/assets/logos"><strong>Logos</strong><span>Twenty-five SVG files.</span></a></li>
+    <li><a href="explorations/palettes.html"><strong>Palette review</strong><span>The four directions we compared before choosing Forêt.</span></a></li>
+    <li><a href="https://github.com/VirtRigaud/design"><strong>Repository</strong><span>Source, issues and contributing.</span></a></li>
+  </ul></section>
+</main>
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-vr-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-vr-logo]')) img.src = `packages/design/src/assets/logos/virtrigaud-${img.dataset.vrLogo}-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-vr-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

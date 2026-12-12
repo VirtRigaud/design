@@ -4,7 +4,7 @@ import { Sidebar, SidebarItem, SidebarSection } from "./Sidebar.tsx";
 
 function Console() {
   return (
-    <Sidebar header="VirtRigaud" footer="v0.4.2">
+    <Sidebar header="VirtRigaud" footer="v0.4.3">
       <SidebarSection title="Inventory">
         <SidebarItem href="/vms" active count={38}>
           VirtualMachines
@@ -20,7 +20,7 @@ describe("Sidebar", () => {
     render(<Console />);
     expect(screen.getByRole("navigation", { name: "Console" })).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Inventory" })).toBeInTheDocument();
-    expect(screen.getByText("v0.4.2")).toBeInTheDocument();
+    expect(screen.getByText("v0.4.3")).toBeInTheDocument();
   });
 
   it("marks the active item with aria-current and the accent line", () => {

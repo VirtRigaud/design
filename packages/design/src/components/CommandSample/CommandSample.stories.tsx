@@ -27,11 +27,11 @@ export const Kubectl: Story = {
 
 export const LongCommand: Story = {
   args: {
-    command: "helm install virtrigaud virtrigaud/virtrigaud --version 0.4.2 -n virtrigaud-system --create-namespace",
+    command: "helm install virtrigaud virtrigaud/virtrigaud --version 0.4.3 -n virtrigaud-system --create-namespace",
     className: "max-w-xl",
   },
 };
 
 export const NoPrompt: Story = {
-  args: { prompt: "", command: "ghcr.io/virtrigaud/virtrigaud/provider-libvirt:v0.4.2" },
+  args: { prompt: "", command: "ghcr.io/virtrigaud/virtrigaud/provider-libvirt:v0.4.3" },
 };

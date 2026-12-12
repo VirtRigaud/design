@@ -1,7 +1,7 @@
 # react-vite
 
 A React app that installs `@virtrigaud/design` from the packed tarball, the way
-a consumer installs it from npm, and renders one PhysicalHost card with the
+a consumer installs it from npm, and renders one VirtualMachine card with the
 package's components. It has no Tailwind of its own: `styles.css` carries
 every class the components use.
 
@@ -20,7 +20,7 @@ After a version bump, install the new tarball by name:
 What it shows:
 
 - `import "@virtrigaud/design/styles.css"` once, in `main.jsx`.
-- `fonts.css` linked from `index.html` with the Archivo file preloaded, so the
+- `fonts.css` linked from `index.html` with the Inter file preloaded, so the
   first paint is already in the right face.
-- The stored theme (`beskar7-theme` in `localStorage`) applied before React
+- The stored theme (`virtrigaud-theme` in `localStorage`) applied before React
   renders, so a dark-theme user never sees a light flash.

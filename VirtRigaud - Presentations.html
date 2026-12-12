@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtRigaud: Presentations</title>
+<meta name="description" content="How to give, export and build a VirtRigaud talk.">
+<link rel="icon" type="image/svg+xml" href="packages/design/src/assets/logos/virtrigaud-icon-small-light.svg">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-32) max(16px, var(--space-32)) var(--space-96); }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); margin-bottom: var(--space-96); }
+  .head img { height: 32px; width: auto; display: block; }
+  .intro { display: grid; gap: var(--space-16); max-width: 44rem; margin-bottom: var(--space-64); }
+  .intro > * { margin: 0; }
+  section { display: grid; gap: var(--space-24); padding: var(--space-48) 0; border-top: 1px solid var(--line); min-width: 0; }
+  section > * { margin: 0; }
+  .prose { color: var(--sub); max-width: 44rem; }
+  .c { color: var(--code-muted); }
+  .vr-table td { vertical-align: top; }
+  .vr-code { font-size: max(0.92em, var(--text-min)); }
+  @media (max-width: 640px) { .head { margin-bottom: var(--space-48); } .vr-display { font-size: 42px; } .vr-h1 { font-size: var(--text-h2); } }
+
+  .frame { width: 100%; aspect-ratio: 16 / 9; border: 0; outline: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--lichen-50); display: block; }
+  kbd { font-family: var(--font-mono); font-size: var(--text-min); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 2px 6px; background: var(--surface); }
+  ul.prose { padding-left: 1.2em; display: grid; gap: var(--space-8); }
+  .vr a.vr-btn { text-decoration: none; justify-self: start; }
+</style>
+</head>
+<body class="vr"><main class="wrap"><div class="head"><a href="index.html" aria-label="VirtRigaud design system"><img data-vr-logo="inline" src="packages/design/src/assets/logos/virtrigaud-inline-light.svg" alt="VirtRigaud"></a><button class="vr-btn vr-btn--secondary vr-btn--sm" type="button" data-vr-theme-toggle>Dark theme</button></div>
+<div class="intro"><span class="vr-overline">Presentations</span><h1 class="vr-display">Give a VirtRigaud talk</h1><p class="vr-lead">One HTML deck, 1920 by 1080, that runs in a browser and prints to PDF. No slide software, no fonts to install.</p><a class="vr-btn vr-btn--primary vr-btn--lg" href="VirtRigaud%20-%20Talk%20Deck.html">Open the talk deck</a></div>
+<iframe class="frame" src="VirtRigaud%20-%20Talk%20Deck.html" title="The talk deck" loading="lazy"></iframe>
+<section style="margin-top:64px"><h2 class="vr-h2">From a browser</h2><p class="prose">Open the deck and go full screen. <kbd>→</kbd>, <kbd>Space</kbd> or <kbd>Page Down</kbd> moves on; <kbd>←</kbd> goes back; <kbd>Home</kbd> and <kbd>End</kbd> jump to the ends.</p></section>
+<section><h2 class="vr-h2">Export to PDF</h2><p class="prose">The script writes one slide per page into dist/. Printing from Chrome with background graphics on gives the same result.</p><div class="vr-terminal"><div class="vr-terminal__bar">terminal</div>
+<pre tabindex="0"><span class="vr-prompt">$ </span>npm ci &amp;&amp; npx playwright install chromium
+<span class="vr-prompt">$ </span>npm run pdf
+<span class="vr-prompt">$ </span>npm run pdf -- "VirtRigaud - My Talk.html"</pre></div></section>
+<section><h2 class="vr-h2">Start from the template</h2><p class="prose">Copy the deck, rename it, and change the slides. Each slide is one <span class="vr-code">&lt;div class="frame"&gt;</span> with one section inside.</p><div class="vr-table-wrap"><table class="vr-table" aria-label="Slides"><thead><tr><th scope="col">Slide</th><th scope="col">Use it for</th></tr></thead><tbody><tr><td>Title</td><td>the talk, the event, and who is speaking</td></tr><tr><td>Problem</td><td>three points, one line each</td></tr><tr><td>Diagram</td><td>boxes and arrows drawn in SVG with the theme tokens</td></tr><tr><td>Resources</td><td>a grid of six cards at most</td></tr><tr><td>Statement</td><td>one sentence on brand green, once per talk</td></tr><tr><td>Demo</td><td>a terminal, for when the live one fails</td></tr><tr><td>Table</td><td>differences, stated plainly</td></tr><tr><td>Thanks</td><td>where to go next</td></tr></tbody></table></div></section>
+<section><h2 class="vr-h2">On every slide</h2><ul class="prose"><li>One idea. If it needs two, it is two slides.</li><li>No text smaller than 24px on the 1920 canvas.</li><li>The pattern goes on the title slide and the last one, not behind content.</li><li>Keep a claim and its limit on the same slide.</li><li>Sample names and addresses only: example.com and 192.0.2.0/24.</li></ul></section>
+</main>
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-vr-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-vr-logo]')) img.src = `packages/design/src/assets/logos/virtrigaud-${img.dataset.vrLogo}-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-vr-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

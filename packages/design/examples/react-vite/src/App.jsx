@@ -10,35 +10,34 @@ import {
   StatusBadge,
 } from "@virtrigaud/design";
 
-// One PhysicalHost card, the kind of thing a Beskar7 console would show. Only the package's own
+// One VirtualMachine card, the kind of thing a console would show. Only the package's own
 // classes and tokens are used; this app has no Tailwind of its own.
-const host = {
-  name: "bmh-r12-02",
-  state: "Deploying",
+const vm = {
+  name: "web-01",
+  phase: "Reconfiguring",
   details: [
-    { term: "Beskar7Machine", value: "k3s-md-7xq2c" },
-    { term: "Zone", value: "rack-a", mono: false },
-    { term: "BMC", value: "https://10.20.0.32" },
-    { term: "Credentials", value: "Secret bmc-r12-02" },
-    { term: "Target image", value: "sha256:9f2c7d41…e41a" },
+    { term: "Provider", value: "vsphere-prod" },
+    { term: "Class", value: "web-tier" },
+    { term: "Image", value: "ubuntu-24" },
+    { term: "IPs", value: "192.0.2.11" },
   ],
 };
 
 export function App() {
   return (
     <main style={{ maxWidth: 520, margin: "48px auto", padding: "0 16px", display: "grid", gap: 24 }}>
-      <Logo lockup="horizontal" style={{ height: 28, width: "auto" }} aria-label="Beskar7" />
+      <Logo lockup="inline" style={{ height: 32, width: "auto", justifySelf: "start" }} />
       <Card>
         <CardHeader>
-          <CardTitle>{host.name}</CardTitle>
-          <StatusBadge state={host.state} />
+          <CardTitle>{vm.name}</CardTitle>
+          <StatusBadge state={vm.phase} />
         </CardHeader>
         <CardContent>
-          <DescriptionList items={host.details} />
+          <DescriptionList items={vm.details} />
         </CardContent>
         <CardFooter style={{ gap: 8 }}>
-          <Button variant="secondary">Re-run inspection</Button>
-          <Button variant="danger">Release host</Button>
+          <Button variant="secondary">Take snapshot</Button>
+          <Button variant="danger">Delete VM</Button>
         </CardFooter>
       </Card>
     </main>

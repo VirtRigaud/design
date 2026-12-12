@@ -1,10 +1,10 @@
-// Renders a deck to PDF, one 1920×1080 slide per page: npm run pdf [-- "Beskar7 - My Talk.html"]
+// Renders a deck to PDF, one 1920×1080 slide per page: npm run pdf [-- "VirtRigaud - My Talk.html"]
 // Writes dist/<deck name>.pdf at the repository root.
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("@playwright/test");
 
-const deck = process.argv[2] || "Beskar7 - Talk Deck.html";
+const deck = process.argv[2] || "VirtRigaud - Talk Deck.html";
 const root = path.join(__dirname, "..");
 const outDir = path.join(root, "dist");
 const out = path.join(outDir, path.basename(deck).replace(/\.html$/, "") + ".pdf");

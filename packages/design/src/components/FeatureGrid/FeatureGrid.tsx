@@ -26,7 +26,7 @@ FeatureGrid.displayName = "FeatureGrid";
 export interface FeatureCellProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /** A lucide icon element or a StatusShape at the top of the cell. */
   icon?: React.ReactNode;
-  /** A small mono label beside the icon: "01", "Redfish". */
+  /** A small mono label beside the icon: "01", "vSphere". */
   label?: React.ReactNode;
   title: React.ReactNode;
   /** The heading level of the title; h3 by default. */

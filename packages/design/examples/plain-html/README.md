@@ -18,9 +18,9 @@ The page links three files. From npm they are in
 | File                      | What it is                                           |
 | ------------------------- | ---------------------------------------------------- |
 | `tokens.css`              | Every colour, size and duration as a custom property |
-| `assets/fonts/fonts.css`  | Archivo and DM Mono, self-hosted, beside the woff2 files |
+| `assets/fonts/fonts.css`  | Inter and JetBrains Mono, self-hosted, beside the woff2 files |
 | `components.css`          | The `vr-` classes: buttons, status, cards, tables, terminal |
 
 With no `data-theme` on `<html>` the page follows the system setting; the
-button stores an explicit choice under `beskar7-theme`, the key the React
+button stores an explicit choice under `virtrigaud-theme`, the key the React
 `useTheme` hook uses too.

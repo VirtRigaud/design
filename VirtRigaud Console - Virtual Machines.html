@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtRigaud Console: Virtual machines</title>
+<meta name="description" content="A proposed operator console: the virtual machine list.">
+<link rel="icon" type="image/svg+xml" href="packages/design/src/assets/logos/virtrigaud-icon-small-light.svg">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  /* Operator console: a sidebar, one content column. Every value maps to a field that kubectl shows. */
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+  .side { position: sticky; top: 0; align-self: start; height: 100vh; background: var(--side); border-right: 1px solid var(--line); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-24); }
+  .side img { height: 30px; width: auto; display: block; margin: var(--space-4) var(--space-8); }
+  .side h2 { margin: 0 0 var(--space-8); padding: 0 var(--space-12); }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .vr .side li a:not(.vr-btn) { display: flex; justify-content: space-between; align-items: center; padding: 7px var(--space-12); border-radius: var(--radius-base); text-decoration: none; color: var(--sub); font-size: var(--text-label); font-weight: var(--font-weight-medium); }
+  .vr .side li a:not(.vr-btn):hover { background: var(--hover); color: var(--ink); }
+  .vr .side li a[aria-current]:not(.vr-btn) { background: var(--surface); color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); font-weight: var(--font-weight-semibold); }
+  .side .n { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .note { margin-top: auto; padding: var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-base); color: var(--sub); font-size: var(--text-min); line-height: 1.5; }
+  .note strong { display: block; color: var(--ink); }
+
+  main { padding: var(--space-32) max(16px, var(--space-32)) var(--space-64); display: grid; gap: var(--space-24); align-content: start; min-width: 0; max-width: 1280px; }
+  .crumbs { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .crumbs a:not(.vr-btn) { color: var(--link); }
+  .page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-16); }
+  .page-head > div:first-child { display: grid; gap: var(--space-8); }
+  .page-head h1, .page-head p { margin: 0; }
+  .page-head h1 { font-size: var(--text-h2); }
+  .page-head p { color: var(--sub); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-16); }
+  .tile { display: grid; gap: var(--space-4); padding: var(--space-16); }
+  .tile b { font-size: var(--text-h2); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .tile small { color: var(--muted); font-size: var(--text-min); }
+  .tile > span { color: var(--sub); font-size: var(--text-label); }
+
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .filters .vr-input { width: 240px; }
+  .filters .vr-select { width: auto; min-width: 150px; }
+  .filters .count { margin-left: auto; color: var(--muted); font-size: var(--text-label); }
+  .vr-table td { white-space: nowrap; }
+  .vr-table .vr-code-name { font-family: var(--font-mono); font-size: var(--text-mono); }
+  .dim { color: var(--muted); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); color: var(--muted); font-size: var(--text-min); font-family: var(--font-mono); }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+  .stack { display: grid; gap: var(--space-16); min-width: 0; }
+  .vr-card { display: grid; gap: var(--space-16); align-content: start; min-width: 0; }
+  .vr-card h2 { margin: 0; }
+  .vr-kv dd { overflow-wrap: anywhere; }
+  .cond { list-style: none; margin: 0; padding: 0; display: grid; }
+  .cond li { display: grid; grid-template-columns: minmax(130px, auto) minmax(0, 1fr); gap: var(--space-4) var(--space-16); padding: var(--space-12) 0; border-top: 1px solid var(--line); }
+  .cond li:first-child { border-top: 0; padding-top: 0; }
+  .cond p { margin: 0; color: var(--sub); font-size: var(--text-label); line-height: 1.5; }
+  .cond code { display: block; color: var(--ink); font-family: var(--font-mono); font-size: var(--text-min); }
+  .c { color: var(--code-muted); }
+
+  @media (max-width: 900px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); gap: var(--space-12); }
+    .side ul { display: flex; flex-wrap: wrap; }
+    .side h2 { display: none; }
+    .note { margin-top: 0; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .filters .vr-input, .filters .vr-select { flex: 1 1 140px; width: auto; }
+    .filters .count { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 480px) { .cond li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="vr">
+<div class="app">
+  <aside class="side">
+    <a href="VirtRigaud%20-%20Homepage.html" aria-label="VirtRigaud home"><img data-vr-logo="inline" src="packages/design/src/assets/logos/virtrigaud-inline-light.svg" alt="VirtRigaud"></a>
+    <nav aria-label="Workloads"><h2 class="vr-overline">Workloads</h2><ul><li><a href="VirtRigaud%20Console%20-%20Virtual%20Machines.html" aria-current="page">Virtual machines<span class="n">9</span></a></li><li><a href="#">Migrations<span class="n">1</span></a></li><li><a href="#">Snapshots<span class="n">4</span></a></li></ul></nav>
+    <nav aria-label="Platform"><h2 class="vr-overline">Platform</h2><ul><li><a href="#">Providers<span class="n">3</span></a></li><li><a href="#">Classes<span class="n">3</span></a></li><li><a href="#">Images<span class="n">2</span></a></li></ul></nav>
+    <div class="note"><strong>Proposal</strong>VirtRigaud has no console today. Every value here is a field kubectl already shows.</div>
+  </aside>
+  <main>
+    <div class="page-head">
+      <div><span class="crumbs">namespace: default</span><h1 class="vr-h1">Virtual machines</h1><p>Every VM in this namespace, whichever provider runs it.</p></div>
+      <div class="row"><button class="vr-btn vr-btn--secondary vr-btn--sm" type="button" data-vr-theme-toggle>Dark theme</button><button class="vr-btn vr-btn--primary" type="button">Create VM</button></div>
+    </div>
+
+    <div class="tiles">
+      <div class="vr-card tile"><span>Virtual machines</span><b>9</b><small>on 3 providers</small></div>
+      <div class="vr-card tile"><span class="vr-status vr-tone-ready">Running</span><b>4</b><small></small></div>
+      <div class="vr-card tile"><span class="vr-status vr-tone-progress">In progress</span><b>3</b><small>3 phases</small></div>
+      <div class="vr-card tile"><span class="vr-status vr-tone-idle">Stopped</span><b>1</b><small>db-01</small></div>
+      <div class="vr-card tile"><span class="vr-status vr-tone-error">Failed</span><b>1</b><small>batch-01</small></div>
+    </div>
+
+    <div class="vr-alert vr-tone-error">
+      <span class="vr-alert__title">batch-01 could not be created</span>
+      <span class="vr-alert__body">libvirt-lab refused the request: the image path is outside the allowed image directories. Correct the VMImage, and the controller tries again.</span>
+    </div>
+
+    <form class="filters" onsubmit="return false">
+      <input class="vr-input" id="q" type="search" placeholder="Filter by name" aria-label="Filter by name">
+      <select class="vr-select" id="phase" aria-label="Phase"><option value="">All phases</option><option>Running</option><option>Stopped</option><option>Pending</option><option>Provisioning</option><option>Reconfiguring</option><option>Failed</option></select>
+      <select class="vr-select" id="provider" aria-label="Provider"><option value="">All providers</option><option>vsphere-prod</option><option>libvirt-lab</option><option>pve-lab</option></select>
+      <span class="count" id="count" role="status">9 of 9 VMs</span>
+    </form>
+
+    <div class="vr-table-wrap">
+      <table class="vr-table" aria-label="Virtual machines">
+        <thead><tr><th scope="col">Name</th><th scope="col">Phase</th><th scope="col">Provider</th><th scope="col">Class</th><th scope="col">Image</th><th scope="col">IPs</th><th scope="col">Age</th></tr></thead>
+        <tbody id="rows">
+          <tr data-phase="Running" data-provider="vsphere-prod"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">web-01</a></td><td><span class="vr-status vr-tone-ready">Running</span></td><td class="vr-code-name">vsphere-prod</td><td class="vr-code-name">web-tier</td><td class="vr-code-name">ubuntu-24</td><td class="vr-code-name">192.0.2.11</td><td>41d</td></tr>
+          <tr data-phase="Running" data-provider="pve-lab"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">web-02</a></td><td><span class="vr-status vr-tone-ready">Running</span></td><td class="vr-code-name">pve-lab</td><td class="vr-code-name">web-tier</td><td class="vr-code-name">ubuntu-24</td><td class="vr-code-name">192.0.2.12</td><td>41d</td></tr>
+          <tr data-phase="Stopped" data-provider="vsphere-prod"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">db-01</a></td><td><span class="vr-status vr-tone-idle">Stopped</span></td><td class="vr-code-name">vsphere-prod</td><td class="vr-code-name">high-memory</td><td class="vr-code-name">ubuntu-24</td><td class="vr-code-name dim">none</td><td>63d</td></tr>
+          <tr data-phase="Running" data-provider="vsphere-prod"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">db-02</a></td><td><span class="vr-status vr-tone-ready">Running</span></td><td class="vr-code-name">vsphere-prod</td><td class="vr-code-name">high-memory</td><td class="vr-code-name">ubuntu-24</td><td class="vr-code-name">192.0.2.14</td><td>63d</td></tr>
+          <tr data-phase="Reconfiguring" data-provider="libvirt-lab"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">app-01</a></td><td><span class="vr-status vr-tone-progress" data-pulse>Reconfiguring</span></td><td class="vr-code-name">libvirt-lab</td><td class="vr-code-name">web-tier</td><td class="vr-code-name">debian-12</td><td class="vr-code-name">192.0.2.21</td><td>12d</td></tr>
+          <tr data-phase="Running" data-provider="libvirt-lab"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">app-02</a></td><td><span class="vr-status vr-tone-ready">Running</span></td><td class="vr-code-name">libvirt-lab</td><td class="vr-code-name">web-tier</td><td class="vr-code-name">debian-12</td><td class="vr-code-name">192.0.2.22</td><td>12d</td></tr>
+          <tr data-phase="Failed" data-provider="libvirt-lab"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">batch-01</a></td><td><span class="vr-status vr-tone-error">Failed</span></td><td class="vr-code-name">libvirt-lab</td><td class="vr-code-name">small</td><td class="vr-code-name">debian-12</td><td class="vr-code-name dim">none</td><td>2h</td></tr>
+          <tr data-phase="Provisioning" data-provider="pve-lab"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">batch-02</a></td><td><span class="vr-status vr-tone-progress" data-pulse>Provisioning</span></td><td class="vr-code-name">pve-lab</td><td class="vr-code-name">small</td><td class="vr-code-name">debian-12</td><td class="vr-code-name dim">none</td><td>40s</td></tr>
+          <tr data-phase="Pending" data-provider="pve-lab"><td><a class="vr-code-name" href="VirtRigaud%20Console%20-%20VM%20Detail.html">cache-01</a></td><td><span class="vr-status vr-tone-progress" data-pulse>Pending</span></td><td class="vr-code-name">pve-lab</td><td class="vr-code-name">small</td><td class="vr-code-name">debian-12</td><td class="vr-code-name dim">none</td><td>8s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span>kubectl get virtualmachines -n default</span><span>Sample data</span></div>
+  </main>
+</div>
+
+<script>
+  // The filters work on the sample rows, so the states and the empty count can be reviewed.
+  (() => {
+    const rows = [...document.querySelectorAll('#rows tr')], $ = id => document.getElementById(id);
+    const run = () => {
+      let n = 0;
+      for (const r of rows) {
+        const on = r.cells[0].textContent.includes($('q').value.trim().toLowerCase()) && (!$('phase').value || r.dataset.phase === $('phase').value) && (!$('provider').value || r.dataset.provider === $('provider').value);
+        r.hidden = !on;
+        n += on;
+      }
+      $('count').textContent = `${n} of ${rows.length} VMs`;
+    };
+    for (const id of ['q', 'phase', 'provider']) $(id).addEventListener('input', run);
+  })();
+</script>
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-vr-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-vr-logo]')) img.src = `packages/design/src/assets/logos/virtrigaud-${img.dataset.vrLogo}-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-vr-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>
