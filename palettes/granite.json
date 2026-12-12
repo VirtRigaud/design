@@ -1,0 +1,13 @@
+{
+  "id": "granite", "name": "Granit", "tagline": "Bare rock and sulphur lichen",
+  "story": "The boulder field on the mountain: grey granite with lichen on it. Nearly everything is neutral, and one sharp yellow-green marks what matters.",
+  "pros": ["Content and status colours lead, since the interface itself stays grey", "Prints as black and one spot colour"],
+  "cons": ["The lichen cannot carry text on white, so links and buttons fall back to graphite in light mode", "Least warm. It needs photography or pattern to avoid looking unfinished"],
+  "brand": { "brand": "#39423F", "brand-bright": "#CFD93B", "brand-deep": "#1A1F1E", "signal": "#C3CC24", "stone": "#AEB6B3" },
+  "light": { "bg": "#F2F4F3", "side": "#E8EBEA", "surface": "#FFFFFF", "inner": "#F8F9F9", "line": "#D5DAD8", "line-strong": "#77807D", "ink": "#1A1F1E", "sub": "#414947", "muted": "#59625F", "accent": "#39423F", "accent-hover": "#1A1F1E", "on-accent": "#FFFFFF", "accent-soft": "#EEF1C4", "link": "#39423F", "signal": "#C3CC24", "on-signal": "#1A1F1E", "code": "#1A1F1E", "code-bar": "#282F2D", "code-ink": "#F0F3F2", "code-muted": "#A9B2AF", "code-key": "#D9E255" },
+  "dark": { "bg": "#121514", "side": "#171B1A", "surface": "#1F2423", "inner": "#151918", "line": "#343B39", "line-strong": "#77817E", "ink": "#F0F3F2", "sub": "#CBD1CF", "muted": "#A0A9A6", "accent": "#CFD93B", "accent-hover": "#DEE766", "on-accent": "#1A1F1E", "accent-soft": "#363A17", "link": "#D9E255", "signal": "#CFD93B", "on-signal": "#1A1F1E", "code": "#0C0E0E", "code-bar": "#1F2423", "code-ink": "#F0F3F2", "code-muted": "#A0A9A6", "code-key": "#D9E255" },
+  "logo": {
+    "light": { "frame": "#39423F", "rock": "#1A1F1E", "facet": "#343C3A", "snow": "#C3CC24", "top": "#C3CC24", "midL": "#6C7774", "midR": "#39423F", "lowL": "#39423F", "lowR": "#1A1F1E", "virt": "#1A1F1E", "rigaud": "#5A6562" },
+    "dark": { "frame": "#AEB6B3", "rock": "#C6CDCA", "facet": "#F0F3F2", "snow": "#9EA81A", "top": "#CFD93B", "midL": "#CFD93B", "midR": "#AEB6B3", "lowL": "#F0F3F2", "lowR": "#AEB6B3", "virt": "#F0F3F2", "rigaud": "#CFD93B" }
+  }
+}

@@ -1,0 +1,20 @@
+<!-- @dsCard height=320 -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VirtRigaud</title><style>
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans)}
+.c{position:relative;width:960px;height:320px;overflow:hidden}
+svg{position:absolute;inset:0}
+h1{position:absolute;left:40px;bottom:66px;margin:0;font:700 76px/.95 var(--font-sans);letter-spacing:-.045em}
+p{position:absolute;left:42px;bottom:36px;margin:0;font:400 14px/1.4 var(--font-sans);color:var(--muted)}
+.a{fill:var(--brand)}.s{fill:var(--signal)}.d{fill:var(--brand-deep)}.b{fill:var(--brand-bright)}.k{fill:var(--stone)}
+</style></head><body><div class="c">
+<!-- blocks: signal roof 480x160; brand and brand-deep slabs, brand-bright relief, 64px (space-64) thick.
+arrangement: the mark seen from very close: one roof and the slabs below it, bleeding off the right edge.
+pattern: literal motif, the slabs of the mark, because the README says "solid ground, then layers, then the peak".
+scales: thickness space-64, gap space-24, left edge at x = 496. -->
+<svg viewBox="0 0 960 320" aria-hidden="true">
+<path class="s" d="M496 28 730-62 964 28 730 118Z"/>
+<path class="a" d="M496 52 730 142V206L496 116Z"/><path class="k" d="M964 52 730 142V206L964 116Z"/>
+<path class="b" d="M496 140 730 230V294L496 204Z"/><path class="a" d="M964 140 730 230V294L964 204Z"/>
+<path class="k" d="M496 228 730 318V382L496 292Z"/><path class="s" d="M964 228 730 318V382L964 292Z"/>
+</svg><h1>VirtRigaud</h1><p>One Kubernetes API for VMs on vSphere, libvirt and Proxmox VE.</p></div></body></html>

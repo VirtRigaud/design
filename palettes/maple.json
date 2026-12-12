@@ -1,0 +1,13 @@
+{
+  "id": "maple", "name": "Érable", "tagline": "Garnet maple and first frost",
+  "story": "Rigaud is sugar-bush country, and its maples turn garnet in autumn. A deep wine red leads, and a pale frost blue cools it down.",
+  "pros": ["The most memorable on a conference wall or a sticker sheet", "Says Québec at once"],
+  "cons": ["Red is also the error colour, so a primary button can read as destructive in a console", "Close to Red Hat and OpenShift"],
+  "brand": { "brand": "#9B1F3A", "brand-bright": "#EE7B8F", "brand-deep": "#24151A", "signal": "#8FC1D1", "stone": "#BBAEB1" },
+  "light": { "bg": "#F5F2F3", "side": "#EDE8E9", "surface": "#FFFFFF", "inner": "#FAF8F8", "line": "#DED6D8", "line-strong": "#8A7A7F", "ink": "#24151A", "sub": "#4F3D42", "muted": "#6A575D", "accent": "#9B1F3A", "accent-hover": "#7E162D", "on-accent": "#FFFFFF", "accent-soft": "#F6DEE3", "link": "#8C1A33", "signal": "#8FC1D1", "on-signal": "#24151A", "code": "#24151A", "code-bar": "#352229", "code-ink": "#F6F0F1", "code-muted": "#BBA9AE", "code-key": "#A5D3E1" },
+  "dark": { "bg": "#171114", "side": "#1D161A", "surface": "#251C21", "inner": "#1B1418", "line": "#3D3036", "line-strong": "#8C7A81", "ink": "#F6F0F1", "sub": "#D6CACD", "muted": "#B0A0A5", "accent": "#EE7B8F", "accent-hover": "#F596A6", "on-accent": "#24151A", "accent-soft": "#48222C", "link": "#F595A5", "signal": "#A5D3E1", "on-signal": "#24151A", "code": "#100B0D", "code-bar": "#251C21", "code-ink": "#F6F0F1", "code-muted": "#B0A0A5", "code-key": "#A5D3E1" },
+  "logo": {
+    "light": { "frame": "#9B1F3A", "rock": "#24151A", "facet": "#402A32", "snow": "#8FC1D1", "top": "#8FC1D1", "midL": "#9B1F3A", "midR": "#402A32", "lowL": "#402A32", "lowR": "#24151A", "virt": "#24151A", "rigaud": "#9B1F3A" },
+    "dark": { "frame": "#EE7B8F", "rock": "#D3C6CA", "facet": "#F6F0F1", "snow": "#5E9DB1", "top": "#A5D3E1", "midL": "#EE7B8F", "midR": "#BBAEB1", "lowL": "#F6F0F1", "lowR": "#BBAEB1", "virt": "#F6F0F1", "rigaud": "#EE7B8F" }
+  }
+}

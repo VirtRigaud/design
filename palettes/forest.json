@@ -1,0 +1,13 @@
+{
+  "id": "forest", "name": "Forêt", "tagline": "Sugar-maple forest and birch gold",
+  "story": "Mont Rigaud is a forested hill, and the documentation site already runs a green it calls the Mountain Theme. This direction deepens that green to pine and gives it one warm counterpart: birch leaves in October.",
+  "pros": ["Continues the green that virtrigaud.io already uses", "Clear of Kubernetes and VMware blue, and from Kairos and Proxmox orange"],
+  "cons": ["SUSE and Rancher own a brighter green nearby", "Brand green sits close to the “Running” green, so status must always carry a shape and a word"],
+  "brand": { "brand": "#1E6847", "brand-bright": "#4DB585", "brand-deep": "#13211A", "signal": "#E0A526", "stone": "#A9BAAF" },
+  "light": { "bg": "#F0F4F0", "side": "#E6ECE6", "surface": "#FFFFFF", "inner": "#F7F9F7", "line": "#D1DAD2", "line-strong": "#758379", "ink": "#13211A", "sub": "#3A4A41", "muted": "#55645B", "accent": "#1E6847", "accent-hover": "#17543A", "on-accent": "#FFFFFF", "accent-soft": "#DCEBE2", "link": "#1A5C3F", "signal": "#E0A526", "on-signal": "#13211A", "code": "#13211A", "code-bar": "#1D3027", "code-ink": "#EDF3EE", "code-muted": "#A3B4AA", "code-key": "#F0BC4A" },
+  "dark": { "bg": "#0F1613", "side": "#131C18", "surface": "#18231E", "inner": "#121A16", "line": "#2A3932", "line-strong": "#70857A", "ink": "#EDF3EE", "sub": "#C3CFC7", "muted": "#9AAAA1", "accent": "#4DB585", "accent-hover": "#6AC89C", "on-accent": "#0C1A13", "accent-soft": "#1B382B", "link": "#6CCB9F", "signal": "#F0BC4A", "on-signal": "#13211A", "code": "#0A100D", "code-bar": "#18231E", "code-ink": "#EDF3EE", "code-muted": "#9AAAA1", "code-key": "#F0BC4A" },
+  "logo": {
+    "light": { "frame": "#1E6847", "rock": "#13211A", "facet": "#24382E", "snow": "#E0A526", "top": "#E0A526", "midL": "#1E6847", "midR": "#24382E", "lowL": "#24382E", "lowR": "#13211A", "virt": "#13211A", "rigaud": "#1E6847" },
+    "dark": { "frame": "#4DB585", "rock": "#C3D2C8", "facet": "#E9F1EB", "snow": "#E0A526", "top": "#F0BC4A", "midL": "#4DB585", "midR": "#A9BAAF", "lowL": "#E9F1EB", "lowR": "#A9BAAF", "virt": "#EDF3EE", "rigaud": "#4DB585" }
+  }
+}

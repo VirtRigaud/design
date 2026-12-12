@@ -1,0 +1,24 @@
+{
+  "status": {
+    "light": { "ok": "#1B7047", "ok-soft": "#DCEFE4", "warn": "#855600", "warn-soft": "#FAEBCB", "error": "#B3261E", "error-soft": "#FADFDC", "info": "#285C8C", "info-soft": "#DCE9F4" },
+    "dark": { "ok": "#62C897", "ok-soft": "#17362A", "warn": "#F0BC4A", "warn-soft": "#3A2E12", "error": "#FF9389", "error-soft": "#45211E", "info": "#8FBFE9", "info-soft": "#1B3146" }
+  },
+  "families": {
+    "sans": "Inter, \"Helvetica Neue\", \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif",
+    "mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, \"DejaVu Sans Mono\", monospace"
+  },
+  "type": [
+    ["display", "sans", "64px", "1.02", 700, "-0.035em", "One per page: the cover of a site, a title slide."],
+    ["h1", "sans", "44px", "1.08", 700, "-0.03em", "Page title."],
+    ["h2", "sans", "30px", "1.15", 700, "-0.022em", "Section title."],
+    ["h3", "sans", "20px", "1.3", 650, "-0.012em", "Card and panel title."],
+    ["body-lg", "sans", "18px", "1.6", 400, "0em", "Opening paragraph of a page."],
+    ["body", "sans", "16px", "1.6", 400, "0em", "Documentation and site copy."],
+    ["ui", "sans", "14px", "1.45", 400, "0em", "Console text, table cells, form fields."],
+    ["label", "sans", "14px", "1.3", 600, "0em", "Buttons, field labels, table heads."],
+    ["small", "sans", "13px", "1.45", 400, "0em", "Help text and captions. Nothing goes smaller."],
+    ["mono", "mono", "13px", "1.6", 400, "0em", "Resource names, YAML, commands, IPs."]
+  ],
+  "space": [["space-4", "4px", "Icon to label."], ["space-8", "8px", "Inside badges, between buttons."], ["space-12", "12px", "Field and cell padding."], ["space-16", "16px", "Card padding, default gap."], ["space-24", "24px", "Between cards."], ["space-40", "40px", "Between groups."], ["space-64", "64px", "Between page sections."], ["space-104", "104px", "Between site bands."]],
+  "radius": [["radius-sm", "3px", "Badges, inline code."], ["radius-md", "6px", "Buttons, fields, alerts."], ["radius-lg", "10px", "Cards, tables, code blocks."]]
+}

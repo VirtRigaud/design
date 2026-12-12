@@ -1,0 +1,13 @@
+{
+  "id": "dusk", "name": "Crépuscule", "tagline": "Mountain at last light",
+  "story": "The ridge after sunset: the rock goes mulberry and the summit keeps the last pink light. The softest of the four.",
+  "pros": ["Far from the blues, greens and oranges of the hypervisors it manages", "Never mistaken for a status colour"],
+  "cons": ["No link to the place or to the current site", "Next to Kairos’ violet-tinted greys the two could look like relatives"],
+  "brand": { "brand": "#7A2D68", "brand-bright": "#D98AC6", "brand-deep": "#211626", "signal": "#F2A39B", "stone": "#B7ACBB" },
+  "light": { "bg": "#F4F1F4", "side": "#EBE6EC", "surface": "#FFFFFF", "inner": "#F9F7F9", "line": "#DCD4DD", "line-strong": "#84788A", "ink": "#211626", "sub": "#493C4F", "muted": "#64566A", "accent": "#7A2D68", "accent-hover": "#622152", "on-accent": "#FFFFFF", "accent-soft": "#F0DDEB", "link": "#70275F", "signal": "#F2A39B", "on-signal": "#211626", "code": "#211626", "code-bar": "#312338", "code-ink": "#F5F0F6", "code-muted": "#B6A8BC", "code-key": "#F7B7B0" },
+  "dark": { "bg": "#151017", "side": "#1B151E", "surface": "#231B27", "inner": "#19131C", "line": "#3B2F40", "line-strong": "#897B90", "ink": "#F5F0F6", "sub": "#D2C8D6", "muted": "#AC9FB2", "accent": "#D98AC6", "accent-hover": "#E5A3D5", "on-accent": "#211626", "accent-soft": "#42253C", "link": "#E29BD1", "signal": "#F7B7B0", "on-signal": "#211626", "code": "#0F0B11", "code-bar": "#231B27", "code-ink": "#F5F0F6", "code-muted": "#AC9FB2", "code-key": "#F7B7B0" },
+  "logo": {
+    "light": { "frame": "#7A2D68", "rock": "#211626", "facet": "#3C2A44", "snow": "#F2A39B", "top": "#F2A39B", "midL": "#7A2D68", "midR": "#3C2A44", "lowL": "#3C2A44", "lowR": "#211626", "virt": "#211626", "rigaud": "#7A2D68" },
+    "dark": { "frame": "#D98AC6", "rock": "#CFC4D3", "facet": "#F5F0F6", "snow": "#E0786D", "top": "#F7B7B0", "midL": "#D98AC6", "midR": "#B7ACBB", "lowL": "#F5F0F6", "lowR": "#B7ACBB", "virt": "#F5F0F6", "rigaud": "#D98AC6" }
+  }
+}
