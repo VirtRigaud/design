@@ -1,0 +1,7 @@
+/* Tailwind's theme, preflight and utilities, the VirtRigaud tokens, the theme mapping and a small base.
+   No sources here: index.css (the package) and .storybook/preview.css each say what to scan. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "../../tailwind.css";
+@import "./base.css";

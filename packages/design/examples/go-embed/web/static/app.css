@@ -1,0 +1,35 @@
+/* This example's own layout. Colours come from tokens.css only. */
+body {
+  margin: 0;
+}
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-32) 16px var(--space-64);
+  display: grid;
+  gap: var(--space-24);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+.bar img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+.title {
+  display: grid;
+  gap: var(--space-4);
+}
+.vr-table td {
+  white-space: nowrap;
+}
+.note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-min);
+}

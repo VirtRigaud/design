@@ -1,0 +1,9 @@
+dist
+storybook-static
+node_modules
+tokens.css
+tailwind.css
+src/tokens/resolved.json
+src/components/Logo/logos.generated.ts
+*.md
+*.mdx

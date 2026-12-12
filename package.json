@@ -1,0 +1,14 @@
+{
+  "name": "virtrigaud-design",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "playwright test",
+    "serve": "node tests/serve.js",
+    "pdf": "node scripts/deck-pdf.js",
+    "check:tokens": "node packages/design/scripts/check.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

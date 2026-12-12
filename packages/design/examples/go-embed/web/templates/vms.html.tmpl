@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual machines · {{.Namespace}}</title>
+<link rel="preload" href="/static/vendor/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/vendor/tokens.css">
+<link rel="stylesheet" href="/static/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="/static/vendor/components.css">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/theme.js" defer></script>
+</head>
+<body class="vr">
+<div class="page">
+  <header class="bar">
+    <img id="logo" src="/static/vendor/logos/virtrigaud-inline-light.svg" alt="VirtRigaud">
+    <button class="vr-btn vr-btn--secondary vr-btn--sm" id="theme" type="button">Dark theme</button>
+  </header>
+  <div class="title">
+    <span class="vr-overline">{{.Namespace}}</span>
+    <h1 class="vr-h1">Virtual machines</h1>
+  </div>
+  <div class="vr-table-wrap">
+    <table class="vr-table">
+      <thead><tr><th>Name</th><th>Phase</th><th>Provider</th><th>Class</th><th>IPs</th></tr></thead>
+      <tbody>
+      {{- range .VMs}}
+        <tr>
+          <td class="vr-mono">{{.Name}}</td>
+          <td><span class="vr-status vr-tone-{{.Tone}}"{{if .Busy}} data-pulse{{end}}>{{.Phase}}</span></td>
+          <td class="vr-mono">{{.Provider}}</td>
+          <td class="vr-mono">{{.Class}}</td>
+          <td class="vr-mono">{{with .IP}}{{.}}{{else}}none{{end}}</td>
+        </tr>
+      {{- end}}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Served from one Go binary: the stylesheets, fonts and logo are embedded, so this page needs no network beyond this server.</p>
+</div>
+</body>
+</html>

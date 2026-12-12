@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VirtRigaud design example</title>
+    <!-- fonts.css is linked here rather than imported from main.jsx so the faces are known before the
+         bundle runs, and the Inter latin file is preloaded so the first paint is already in Inter.
+         Vite resolves these node_modules paths and hashes the files into the build. -->
+    <link
+      rel="preload"
+      href="/node_modules/@virtrigaud/design/dist/assets/fonts/Inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/node_modules/@virtrigaud/design/dist/assets/fonts/fonts.css" />
+    <script>
+      // Apply the stored theme before React renders so the page does not flash. tokens.css reads
+      // data-theme on <html>; with no stored choice the page follows the system setting.
+      try {
+        var m = localStorage.getItem("virtrigaud-theme");
+        if (m === "light" || m === "dark") document.documentElement.setAttribute("data-theme", m);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

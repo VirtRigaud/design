@@ -1,1 +1,0 @@
-The horizontal logo comes first, the stacked one fits square spaces, and the icon stands alone where the name is already present. Use icon-small below 32px. Suffixes: light for light grounds, dark for dark grounds, reversed for the accent colour, black and white for single-ink printing (pure #000000 or #FFFFFF).

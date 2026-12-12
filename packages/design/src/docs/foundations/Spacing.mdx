@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { SpacingScale } from "../../../.storybook/blocks/index.tsx";
+
+<Meta title="Foundations/Spacing & layout" />
+
+# Spacing & layout
+
+A 4px grid. Tailwind's step is 4px, so `p-4` is 16px and `gap-6` is 24px. Space siblings with flex or grid gaps, not margins.
+
+<SpacingScale />
+
+| Step | Use |
+|---|---|
+| 4 | Icon to text, tight stacks |
+| 8 | Inside a control; status shape to label |
+| 12 | Control padding; related fields |
+| 16 | Default gap; table cells; the phone gutter |
+| 24 | Card padding; sibling cards |
+| 32 | Groups inside a section |
+| 48 | Page padding on desktop |
+| 64 / 96 | Between sections, phone / desktop |
+
+Pages are at most 1240px wide (`max-w-page`). Tables, code and diagrams may be wider than a phone screen, each in its own horizontal scroller; the page never scrolls sideways.

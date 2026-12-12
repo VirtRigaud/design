@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ArrowRightLeft, Boxes, Camera, Copy, Cpu, HardDrive, Network, Power, Server } from "lucide-react";
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Icons are [Lucide](https://lucide.dev) (`lucide-react`), drawn at a 1.5px stroke, which sits well beside Inter. 16px in controls (`size-4`), 20px in navigation, colour from the text they sit with (`currentColor`). A word is better than an icon when there is room for one.
+
+<div className="flex flex-wrap gap-6 text-ink">
+  <Server strokeWidth={1.5} aria-label="Virtual machine" /> <Boxes strokeWidth={1.5} aria-label="Provider" /> <ArrowRightLeft strokeWidth={1.5} aria-label="Migration" /> <Camera strokeWidth={1.5} aria-label="Snapshot" /> <Copy strokeWidth={1.5} aria-label="Clone" /> <Cpu strokeWidth={1.5} aria-label="Class" /> <HardDrive strokeWidth={1.5} aria-label="Disk" /> <Network strokeWidth={1.5} aria-label="Network" /> <Power strokeWidth={1.5} aria-label="Power" />
+</div>
+
+## Rules
+
+- A decorative icon gets `aria-hidden="true"`; an icon-only button gets an `aria-label`.
+- Status is never an icon: it is the status shape beside the state's name.
+- One set only. Do not mix Lucide with another library.
+- Meanings: `Server` a VirtualMachine, `Boxes` a Provider, `ArrowRightLeft` a VMMigration, `Camera` a VMSnapshot, `Copy` a VMClone, `Cpu` a VMClass, `HardDrive` a disk, `Network` a VMNetworkAttachment, `Power` the power state.

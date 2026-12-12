@@ -1,0 +1,15 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TypeScale } from "../../../.storybook/blocks/index.tsx";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+- **Inter** (variable, weight 100–900) for everything people wrote. The name in the logo is drawn from Inter Bold, so headings and the logo speak with one voice. Display and headings are bold and tracked tight.
+- **JetBrains Mono** (variable) for everything a machine reads: resource names, endpoints, addresses, YAML, terminal output, and the small upper-case overlines.
+
+Both are self-hosted under the SIL Open Font License (`@virtrigaud/design/fonts.css`); no page makes a font request to an outside host, so pages work in air-gapped clusters. Text is never smaller than 12px.
+
+<TypeScale />
+
+In Tailwind: `text-display`, `text-h1` … `text-mono` carry size, weight, tracking and line height; add `font-mono` for the mono steps. Use `display` once per page, and keep running text under 75 characters a line.

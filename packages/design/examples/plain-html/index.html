@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VirtRigaud design, no build step</title>
+    <!-- From npm: node_modules/@virtrigaud/design/dist/...
+         From a CDN: https://cdn.jsdelivr.net/npm/@virtrigaud/design/dist/...
+         Here: the local build, so the page works from a checkout after `npm run build`. -->
+    <link rel="stylesheet" href="../../dist/tokens.css" />
+    <link rel="preload" href="../../dist/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../dist/assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../../dist/components.css" />
+    <script>
+      // Optional. With no data-theme on <html> the page follows the system setting.
+      try {
+        var m = localStorage.getItem("virtrigaud-theme");
+        if (m === "light" || m === "dark") document.documentElement.setAttribute("data-theme", m);
+      } catch (e) {}
+    </script>
+    <style>
+      body {
+        margin: 0;
+      }
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: var(--space-32) 16px var(--space-64);
+        display: grid;
+        gap: var(--space-24);
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-16);
+      }
+      .bar img {
+        height: 30px;
+        width: auto;
+        display: block;
+      }
+      .grid {
+        display: grid;
+        gap: var(--space-16);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        align-items: start;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-8);
+      }
+    </style>
+  </head>
+  <body class="vr">
+    <div class="page">
+      <header class="bar">
+        <img id="logo" src="../../dist/assets/logos/virtrigaud-inline-light.svg" alt="VirtRigaud" />
+        <button class="vr-btn vr-btn--secondary vr-btn--sm" id="theme" type="button">Dark theme</button>
+      </header>
+
+      <div>
+        <span class="vr-overline">default</span>
+        <h1 class="vr-h1">Virtual machines</h1>
+      </div>
+
+      <div class="vr-table-wrap">
+        <table class="vr-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phase</th>
+              <th>Provider</th>
+              <th>Class</th>
+              <th>IPs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="vr-mono">web-01</td>
+              <td><span class="vr-status vr-tone-ready">Running</span></td>
+              <td class="vr-mono">vsphere-prod</td>
+              <td class="vr-mono">web-tier</td>
+              <td class="vr-mono">192.0.2.11</td>
+            </tr>
+            <tr>
+              <td class="vr-mono">web-02</td>
+              <td><span class="vr-status vr-tone-progress" data-pulse>Provisioning</span></td>
+              <td class="vr-mono">pve-lab</td>
+              <td class="vr-mono">web-tier</td>
+              <td class="vr-mono">none</td>
+            </tr>
+            <tr>
+              <td class="vr-mono">db-01</td>
+              <td><span class="vr-status vr-tone-idle">Stopped</span></td>
+              <td class="vr-mono">vsphere-prod</td>
+              <td class="vr-mono">high-memory</td>
+              <td class="vr-mono">none</td>
+            </tr>
+            <tr>
+              <td class="vr-mono">batch-01</td>
+              <td><span class="vr-status vr-tone-error">Failed</span></td>
+              <td class="vr-mono">libvirt-lab</td>
+              <td class="vr-mono">small</td>
+              <td class="vr-mono">none</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid">
+        <div class="vr-card">
+          <div class="vr-card__head">
+            <span class="vr-label">web-01</span><span class="vr-status vr-tone-ready">Running</span>
+          </div>
+          <dl class="vr-kv">
+            <dt>Provider</dt>
+            <dd>vsphere-prod</dd>
+            <dt>Class</dt>
+            <dd>web-tier</dd>
+            <dt>Image</dt>
+            <dd>ubuntu-24</dd>
+            <dt>IPs</dt>
+            <dd>192.0.2.11</dd>
+          </dl>
+        </div>
+        <div class="vr-alert vr-tone-error">
+          <span class="vr-alert__title">batch-01 could not be created</span>
+          <span class="vr-alert__body"
+            >libvirt-lab cannot find the image. Check the path in the VMImage, and the controller tries again.</span
+          >
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="vr-btn vr-btn--primary" type="button">Create VM</button>
+        <button class="vr-btn vr-btn--secondary" type="button">Take snapshot</button>
+        <button class="vr-btn vr-btn--danger" type="button">Delete VM</button>
+      </div>
+    </div>
+    <script>
+      // An explicit choice on <html> wins over the system setting; the logo follows the theme.
+      (function () {
+        var root = document.documentElement;
+        var mq = matchMedia("(prefers-color-scheme: dark)");
+        var btn = document.getElementById("theme");
+        var logo = document.getElementById("logo");
+        function dark() {
+          return root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+        }
+        function sync() {
+          btn.textContent = dark() ? "Light theme" : "Dark theme";
+          logo.src = "../../dist/assets/logos/virtrigaud-inline-" + (dark() ? "dark" : "light") + ".svg";
+        }
+        btn.addEventListener("click", function () {
+          root.dataset.theme = dark() ? "light" : "dark";
+          try {
+            localStorage.setItem("virtrigaud-theme", root.dataset.theme);
+          } catch (e) {}
+          sync();
+        });
+        mq.addEventListener("change", sync);
+        sync();
+      })();
+    </script>
+  </body>
+</html>

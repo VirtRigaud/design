@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { BrandPalette, ColorGrid, ContrastTable, DoDont, LichenRamp, StatusPalette } from "../../../.storybook/blocks/index.tsx";
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+The palette is called **Forêt**: a spruce forest in autumn. It has two layers. The **brand, lichen and status colours** are fixed. The **theme tokens** are what components use: a role (`surface`, `sub`, `accent`, `line`) with one value per theme. Switch the theme and every component follows, because no component names a colour (the tests fail the build if one does).
+
+## From the mark
+
+<BrandPalette />
+
+Forest green is the one accent. Birch gold is the snow line: a highlight in the mark, the pattern and code prompts. It never marks a state, and it is never text on a light ground.
+
+## Lichen
+
+Every neutral is a grey with a little of the forest in it. There is no pure grey and no pure black anywhere.
+
+<LichenRamp />
+
+## Status
+
+A state is a shape and a colour beside its name, written as the API writes it. `phaseTone()` maps any VirtualMachine, VMMigration, VMSnapshot, VMClone or VMImage phase onto a tone.
+
+<StatusPalette />
+
+Work under way is blue, not green, so a list never confuses "getting there" with "running". The shapes differ too, so it still reads in greyscale.
+
+## Theme tokens
+
+Every swatch is live: switch the toolbar theme and it changes.
+
+<ColorGrid />
+
+## Contrast
+
+Computed from the token values. Text needs 4.5:1; control borders and focus rings need 3:1. `npm run check` fails a pair that drops under its floor.
+
+<ContrastTable />
+
+<DoDont
+  doText="Paint with the semantic tokens: bg-surface, text-sub, border-line, bg-accent with text-on-accent."
+  dontText="Name a brand or lichen colour in a component (bg-forest, text-lichen-600), or use birch gold for a state."
+/>

@@ -1,31 +1,67 @@
-name: pages
+name: Publish to GitHub Pages
+
+# The Pages site: the pages at the repository root (served as they are in the
+# checkout), the Storybook under /storybook/, and the packed package under
+# /packages/design/ so a build can be installed before it is on npm.
+# One-time setting: Settings > Pages > Source: GitHub Actions.
+#
+# A push to main publishes only once its "Design package" run is green. Only a
+# push run of this repository counts: without the event and repository check a
+# pull request from a fork's `main` could deploy its own code.
 on:
-  push:
+  workflow_run:
+    workflows: ["Design package"]
     branches: [main]
+    types: [completed]
   workflow_dispatch:
+
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
+
 jobs:
   deploy:
-    # A fork must not deploy its own copy from this workflow.
-    if: github.repository == 'VirtRigaud/design' && github.ref == 'refs/heads/main'
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' || (
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build
-        run: node scripts/build.mjs
-      - name: Collect the site
-        run: mkdir _site && cp -r index.html palettes.html LICENSE dist _site/ && rm -r _site/dist/claude
+        with:
+          persist-credentials: false
+          # workflow_run runs against the default branch, so take the commit CI checked.
+          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the package and its Storybook
+        working-directory: packages/design
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm run build-storybook
+          npm pack
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/storybook _site/packages/design
+          rsync -a --exclude .git --exclude .github --exclude _site --exclude node_modules --exclude storybook-static --exclude '*.tgz' ./ _site/
+          rsync -a packages/design/storybook-static/ _site/storybook/
+          cp packages/design/virtrigaud-design-*.tgz _site/packages/design/
+          cp packages/design/virtrigaud-design-*.tgz _site/packages/design/virtrigaud-design.tgz
+          touch _site/.nojekyll _site/storybook/.nojekyll
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-      - id: deploy
+        with:
+          path: _site
+      - id: deployment
         uses: actions/deploy-pages@v4
