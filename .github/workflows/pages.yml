@@ -1,0 +1,31 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    # A fork must not deploy its own copy from this workflow.
+    if: github.repository == 'VirtRigaud/design' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: node scripts/build.mjs
+      - name: Collect the site
+        run: mkdir _site && cp -r index.html palettes.html LICENSE dist _site/ && rm -r _site/dist/claude
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4

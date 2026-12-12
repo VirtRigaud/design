@@ -6,6 +6,8 @@ The palette is **Forêt**: pine green and birch gold, chosen on 2026-12-12 from 
 
 ## Look at it
 
+Live at https://virtrigaud.github.io/design/, published from `main` by `.github/workflows/pages.yml`. To see a local copy:
+
 ```bash
 python3 -m http.server 8000
 ```
