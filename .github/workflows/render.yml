@@ -1,0 +1,45 @@
+name: Render check
+
+# Renders every page at the repository root in Chromium, Firefox and WebKit on
+# Linux, macOS and Windows, at desktop and phone sizes, in both themes, with
+# web fonts allowed and blocked. Fails on console errors, horizontal overflow
+# or text under 12px. Free on GitHub-hosted runners for a public repository.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render-${{ matrix.os }}
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14

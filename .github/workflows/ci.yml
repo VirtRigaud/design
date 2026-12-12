@@ -1,0 +1,65 @@
+name: Design package
+
+# Lints, tests, builds and packs @virtrigaud/design, checks that the generated
+# token files, the logo module and the root pages agree with tokens.json, and
+# installs the packed tarball in the React example the way a consumer would.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/design
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: packages/design/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Tokens, contrast, pages and logos agree with tokens.json
+        run: npm run check:tokens
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run build-storybook
+      - run: npm pack
+      - name: The React example builds against the packed tarball
+        working-directory: packages/design/examples/react-vite
+        run: |
+          npm install --no-audit --no-fund ../../virtrigaud-design-*.tgz
+          npm run build
+      - name: The Claude Design System export runs
+        working-directory: .
+        run: node scripts/export-artifact.cjs "$RUNNER_TEMP/artifact-export"
+
+  go-example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - working-directory: packages/design/examples/go-embed
+        run: |
+          go vet ./...
+          go build ./...

@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Logo } from "../components/Logo/Logo.tsx";
+import { Strata } from "../components/Strata/Strata.tsx";
+
+<Meta title="Introduction" />
+
+<Logo className="h-20 w-auto" />
+
+# The VirtRigaud design system
+
+[VirtRigaud](https://github.com/VirtRigaud/virtrigaud) manages virtual machines on vSphere, libvirt/KVM and Proxmox VE through one Kubernetes API. This is the design system its site, docs, talks and screens share.
+
+`@virtrigaud/design` ships the tokens (`tokens.json`, generated into CSS custom properties and a Tailwind 4 theme), the React components documented here, a framework-free stylesheet (`components.css`, the `vr-` classes) for pages with no build step, the logos and the fonts.
+
+- **Forêt** is the palette: spruce green for action, near-black green for text, and greys with a little of the forest in them.
+- **Birch gold** is the snow line of the mark. It is a highlight, never a state and never text on a light ground.
+- **Every state has a shape** as well as a colour: a disc, a half disc, a ring, a diamond.
+- **Strata** is the one pattern: the slabs of the mark, at any size.
+
+Use the toolbar to switch between the light and dark themes and to slow motion down.
+
+The finished pages (docs, homepage, console, slides) are at [virtrigaud.github.io/design](https://virtrigaud.github.io/design/).

@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { RadiusScale } from "../../../.storybook/blocks/index.tsx";
+
+<Meta title="Foundations/Radius, elevation & motion" />
+
+# Radius, elevation & motion
+
+## Radius
+
+Small, quiet corners.
+
+<RadiusScale />
+
+`rounded-sm` for tags, badges and status; `rounded-base` by default; `rounded-lg` for dialogs and floating panels; `rounded-full` for switches only, never buttons.
+
+## Elevation
+
+No shadows; the theme has none. Elevation is a tone step (`bg` → `surface` → `raised`) plus a `line` hairline. A dialog sits on the `overlay` scrim.
+
+## Motion
+
+Short and firm: `--duration-fast` 120ms, `--duration-base` 180ms, `--duration-slow` 320ms, on one ease-out with no bounce. Every duration is its value times `--duration-scale` (the Motion toolbar), and all of them are zero under `prefers-reduced-motion`. Only two things move on their own: the shape of a phase under way pulses, and a Strata loader cycles.

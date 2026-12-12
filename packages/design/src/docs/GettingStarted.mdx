@@ -1,0 +1,64 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting started" />
+
+# Getting started
+
+The package is not on npm yet. Until the first release, install the tarball that every build of `main` publishes:
+
+```sh
+npm install https://virtrigaud.github.io/design/packages/design/virtrigaud-design.tgz
+```
+
+## React
+
+```tsx
+import "@virtrigaud/design/fonts.css";
+import "@virtrigaud/design/styles.css";
+import { Button, StatusBadge } from "@virtrigaud/design";
+
+export function VMRow() {
+  return (
+    <div className="flex items-center gap-4">
+      <span className="font-mono">app-01</span>
+      <StatusBadge state="Running" />
+      <Button size="sm" variant="secondary">
+        Take snapshot
+      </Button>
+    </div>
+  );
+}
+```
+
+`styles.css` carries Tailwind's preflight and only the utilities the components use, in cascade layers, so your own unlayered CSS still wins.
+
+## Tailwind 4 in your app
+
+```css
+@import "tailwindcss";
+@import "@virtrigaud/design/tailwind.css";
+@source "../node_modules/@virtrigaud/design/dist";
+```
+
+The theme replaces Tailwind's palette with the VirtRigaud tokens: `bg-surface`, `text-ink`, `border-line`, `bg-accent`, `fill-signal` and the rest.
+
+## No build step
+
+Copy `dist/` next to your pages and link three stylesheets:
+
+```html
+<link rel="stylesheet" href="design/fonts.css" />
+<link rel="stylesheet" href="design/tokens.css" />
+<link rel="stylesheet" href="design/components.css" />
+<span class="vr-status vr-tone-ready">Running</span>
+```
+
+## Go
+
+A Go server can embed `dist/` with `embed.FS`, so it works in an air-gapped cluster. See `packages/design/examples/go-embed`.
+
+## Tokens as data
+
+```ts
+import { brand, lichen, status, themeLight } from "@virtrigaud/design/tokens";
+```

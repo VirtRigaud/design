@@ -1,0 +1,6 @@
+@import "../src/styles/core.css";
+@import "../src/styles/components.css";
+
+/* Stories and docs blocks use utilities the package does not ship. */
+@source "../src";
+@source "./";

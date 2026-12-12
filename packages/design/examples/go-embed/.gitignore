@@ -1,0 +1,3 @@
+# Vendored from the package build by `go generate`; see README.md.
+/web/static/b7/
+/go-embed

@@ -1,0 +1,13 @@
+/* The distributable stylesheet: dist/styles.css.
+   Tailwind's theme, preflight and utilities (only the classes the components
+   use), the VirtRigaud tokens, the Tailwind theme mapping and a small base. All
+   of it sits in cascade layers, so a host page's own unlayered CSS still wins
+   where it applies. Import once: `import "@virtrigaud/design/styles.css"`. */
+@import "./core.css";
+
+@source "../components";
+@source "../lib";
+@source "../pages";
+/* Stories and tests are not shipped, so their utilities must not be either. */
+@source not "../components/**/*.stories.tsx";
+@source not "../components/**/*.test.tsx";

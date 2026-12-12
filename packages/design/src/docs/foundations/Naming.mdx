@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Naming" />
+
+# Naming
+
+| Thing | Write | Not |
+|---|---|---|
+| The project | VirtRigaud | Virtrigaud, virtRigaud, Virt Rigaud, VirtRigaud™ |
+| In code, URLs and image names | `virtrigaud` | `virt-rigaud` |
+| Resource kinds | VirtualMachine, VMClass, VMImage, Provider, VMMigration, VMSnapshot, VMClone | Virtual Machine object, migration CR |
+| The thing itself | VM, virtual machine | instance, guest (unless you mean the OS inside) |
+| Phases | as the API writes them: Reconfiguring, Validating-Target | reconfiguring…, Validating target |
+| Hypervisors | vSphere, libvirt/KVM, Proxmox VE | VSphere, Libvirt, ProxMox |
+
+## Writing
+
+- Say what happens, then what to do: "Provider libvirt-lab is not healthy. Check the host key in known_hosts."
+- Buttons say what happens, verb first: Create VM, Take snapshot, Delete VM.
+- State limits as openly as features: "Linked clones are vSphere only." Never claim parity between hypervisors that the provider's capabilities do not declare.
+- Sentence case everywhere, buttons and headings included. No exclamation marks and no emoji.
+- Never show a password, a token or a URL with credentials in it. Examples use `example.com` and `192.0.2.0/24`.

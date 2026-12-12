@@ -1,3 +1,8 @@
-.DS_Store
 node_modules/
+artifact-export/
 _site/
+*.log
+.DS_Store
+/dist/
+test-results/
+playwright-report/

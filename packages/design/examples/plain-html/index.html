@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beskar7 design, no build step</title>
+    <!-- From npm: node_modules/@virtrigaud/design/dist/...
+         From a CDN: https://cdn.jsdelivr.net/npm/@virtrigaud/design/dist/...
+         Here: the local build, so the page works from a checkout after `npm run build`. -->
+    <link rel="stylesheet" href="../../dist/tokens.css" />
+    <link rel="preload" href="../../dist/assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../dist/assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../../dist/components.css" />
+    <script>
+      // Optional. With no data-theme on <html> the page follows the system setting.
+      try {
+        var m = localStorage.getItem("beskar7-theme");
+        if (m === "light" || m === "dark") document.documentElement.setAttribute("data-theme", m);
+      } catch (e) {}
+    </script>
+    <style>
+      body {
+        margin: 0;
+      }
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: var(--space-32) 16px var(--space-64);
+        display: grid;
+        gap: var(--space-24);
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-16);
+      }
+      .bar img {
+        height: 28px;
+        width: auto;
+        display: block;
+      }
+      .grid {
+        display: grid;
+        gap: var(--space-16);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        align-items: start;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-8);
+      }
+    </style>
+  </head>
+  <body class="vr">
+    <div class="page">
+      <header class="bar">
+        <img id="logo" src="../../dist/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7" />
+        <button class="vr-btn vr-btn--secondary vr-btn--sm" id="theme" type="button">Dark theme</button>
+      </header>
+
+      <div>
+        <span class="vr-overline">capi-system</span>
+        <h1 class="vr-h1">PhysicalHosts</h1>
+      </div>
+
+      <div class="vr-table-wrap">
+        <table class="vr-table">
+          <thead>
+            <tr>
+              <th>Host</th>
+              <th>State</th>
+              <th>Zone</th>
+              <th>Consumer</th>
+              <th>BMC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="vr-mono">bmh-r12-01</td>
+              <td><span class="vr-status vr-tone-ready">Ready</span></td>
+              <td>rack-a</td>
+              <td class="vr-mono">k3s-cp-0</td>
+              <td class="vr-mono">https://10.20.0.31</td>
+            </tr>
+            <tr>
+              <td class="vr-mono">bmh-r12-02</td>
+              <td><span class="vr-status vr-tone-progress" data-pulse>Deploying</span></td>
+              <td>rack-a</td>
+              <td class="vr-mono">k3s-md-7xq2c</td>
+              <td class="vr-mono">https://10.20.0.32</td>
+            </tr>
+            <tr>
+              <td class="vr-mono">bmh-r12-03</td>
+              <td><span class="vr-status vr-tone-idle">Available</span></td>
+              <td>rack-b</td>
+              <td>none</td>
+              <td class="vr-mono">https://10.20.0.41</td>
+            </tr>
+            <tr>
+              <td class="vr-mono">bmh-r12-05</td>
+              <td><span class="vr-status vr-tone-error">Error</span></td>
+              <td>rack-b</td>
+              <td class="vr-mono">k3s-md-r2v8n</td>
+              <td class="vr-mono">https://10.20.0.43</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid">
+        <div class="vr-card">
+          <div class="vr-card__head">
+            <span class="vr-label">bmh-r12-02</span><span class="vr-status vr-tone-claimed">InUse</span>
+          </div>
+          <dl class="vr-kv">
+            <dt>Provider ID</dt>
+            <dd>set when Ready</dd>
+            <dt>BMC</dt>
+            <dd>https://10.20.0.32</dd>
+            <dt>Credentials</dt>
+            <dd>Secret bmc-r12-02</dd>
+            <dt>Boot MAC</dt>
+            <dd>3c:ec:ef:41:9a:10</dd>
+          </dl>
+        </div>
+        <div class="vr-alert vr-tone-error">
+          <span class="vr-alert__title">Inspection timed out</span>
+          <span class="vr-alert__body"
+            >bmh-r12-05 did not report within 10 minutes. Check that it can reach the boot server, then delete the
+            Beskar7Machine to release the host.</span
+          >
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="vr-btn vr-btn--primary" type="button">Enrol host</button>
+        <button class="vr-btn vr-btn--secondary" type="button">Re-run inspection</button>
+        <button class="vr-btn vr-btn--danger" type="button">Release host</button>
+      </div>
+    </div>
+    <script>
+      // An explicit choice on <html> wins over the system setting; the logo follows the theme.
+      (function () {
+        var root = document.documentElement;
+        var mq = matchMedia("(prefers-color-scheme: dark)");
+        var btn = document.getElementById("theme");
+        var logo = document.getElementById("logo");
+        function dark() {
+          return root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+        }
+        function sync() {
+          btn.textContent = dark() ? "Light theme" : "Dark theme";
+          logo.src = "../../dist/assets/logos/beskar7-horizontal-color-" + (dark() ? "dark" : "light") + ".svg";
+        }
+        btn.addEventListener("click", function () {
+          root.dataset.theme = dark() ? "light" : "dark";
+          try {
+            localStorage.setItem("beskar7-theme", root.dataset.theme);
+          } catch (e) {}
+          sync();
+        });
+        mq.addEventListener("change", sync);
+        sync();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="./fonts/fonts.css" />
+<script>
+  // Apply the toolbar theme before the bundle loads, so a page opened on ?globals=theme:dark never paints light first.
+  (function () {
+    try {
+      var m = /[?&]globals=[^&]*theme:(dark|light)/.exec(location.search);
+      document.documentElement.setAttribute("data-theme", m ? m[1] : "light");
+    } catch (e) {}
+  })();
+</script>

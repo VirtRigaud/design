@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "minimumReleaseAge": "14 days",
+  "packageRules": [
+    { "matchManagers": ["github-actions"], "groupName": "GitHub Actions" },
+    { "matchPackagePatterns": ["^@storybook/", "^storybook$", "^eslint-plugin-storybook$"], "groupName": "Storybook" },
+    { "matchPackagePatterns": ["^@radix-ui/"], "groupName": "Radix" },
+    { "matchPackagePatterns": ["^tailwindcss$", "^@tailwindcss/"], "groupName": "Tailwind" }
+  ]
+}
